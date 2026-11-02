@@ -9,6 +9,7 @@
 /* Hallmark · waive 1 · the app uses the platform default Material font stack for its interface text · the feature headings mirror the app rather than the marketing display face */
 /* Hallmark · checked: 2026-11-02 · floor: 0 FAIL · reviewed in WebKit at 1920, 1440, 390 and 320 · light and dark · Ukrainian and English */
 /* Hallmark · header language is a menu with native language names · the theme control is a two-mode switch with both icons visible */
+/* Hallmark · 2026-11-02 · privacy: statement band with two real settings rows and the sync verification note · feature rows: copy and fragment share one top line and one outer edge · rechecked at 1920, 1440, 1280, 1024, 390 and 320 · light and dark · Ukrainian and English */
 @import url("./tokens.css?v=20261102-8");
 @import url("./base.css?v=20261102-7");
 
@@ -526,37 +527,6 @@
   align-items: center;
 }
 
-.privacy-mark {
-  display: grid;
-  width: 60px;
-  height: 60px;
-  margin-bottom: var(--space-xl);
-  place-items: center;
-  border: var(--rule-hair) solid var(--color-rule);
-  border-radius: var(--radius-card);
-  background: var(--color-paper);
-  color: var(--color-accent);
-  font-size: 1.75rem;
-}
-
-.privacy-copy h2 {
-  max-width: 11ch;
-}
-
-.privacy-detail {
-  padding-block: var(--space-md);
-}
-
-.privacy-detail .lead {
-  color: var(--color-ink-2);
-}
-
-.privacy-detail p + p {
-  max-width: 48ch;
-  margin-top: var(--space-lg);
-  color: var(--color-muted);
-}
-
 .footer {
   background: var(--color-footer);
   color: var(--color-footer-ink);
@@ -995,16 +965,6 @@
 
   .privacy {
     padding-block: var(--section-gap-s);
-  }
-
-  .privacy-mark {
-    width: 52px;
-    height: 52px;
-    margin-bottom: var(--space-lg);
-  }
-
-  .privacy-detail {
-    padding-top: var(--space-lg);
   }
 }
 
@@ -1808,7 +1768,7 @@ html.has-feature-motion .feature-block.is-visible .notes-photo {
 @font-face { font-family: "Mellary App Roboto"; src: url("assets/roboto-medium.ttf") format("truetype"); font-weight: 500 600; font-display: swap; }
 @font-face { font-family: "Mellary App Roboto"; src: url("assets/roboto-bold.ttf") format("truetype"); font-weight: 700 900; font-display: swap; }
 
-.feature-visual, .privacy-art {
+.feature-visual, .privacy-proof {
   --app-surface: #fff;
   --app-card: #f8fafd;
   --app-field: #f8fafd;
@@ -1823,7 +1783,7 @@ html.has-feature-motion .feature-block.is-visible .notes-photo {
   --app-disabled: #e2e4e6;
   --app-badge: #f2f6fb;
 }
-html[data-theme="dark"] .feature-visual, html[data-theme="dark"] .privacy-art {
+html[data-theme="dark"] .feature-visual, html[data-theme="dark"] .privacy-proof {
   --app-surface: #0e141e;
   --app-card: #121a26;
   --app-field: #131a26;
@@ -2042,7 +2002,7 @@ html[data-theme="dark"] .reminder-wheels strong { color: #dce8f7; }
 .privacy-row-copy strong { font-size: 15px; line-height: 20px; font-weight: 600; }
 .privacy-row-copy small { color: var(--app-muted); font-size: 12px; line-height: 18px; }
 .privacy-row-chevron {
-  color: color-mix(in srgb, var(--app-muted) 62%, transparent);
+  color: color-mix(in srgb, var(--app-muted) 78%, transparent);
   font-size: 24px;
 }
 .privacy-divider {
@@ -5279,5 +5239,164 @@ html[data-theme="dark"] .reminder-tile-remove {
   .feature-block--data .feature-visual {
     grid-column: 1 / -1;
     grid-row: 2;
+  }
+}
+
+/* Feature rows share one top line and one outer edge: the copy opens at the
+   row's leading edge, the fragment at its trailing edge, whichever side each
+   sits on. Both directions use the same eight-column visual. */
+@media (min-width: 1280px) {
+  .feature-block {
+    align-items: start;
+  }
+
+  .feature-copy {
+    align-self: start;
+  }
+
+  .feature-block--reverse .feature-copy {
+    grid-column: 9 / -1;
+  }
+
+  .feature-block--reverse .feature-visual {
+    grid-column: 1 / span 8;
+  }
+
+  .feature-block .feature-visual .key-block {
+    margin-inline: auto 0;
+  }
+
+  .feature-block--reverse .feature-visual .key-block {
+    margin-inline: 0 auto;
+  }
+}
+
+/* Privacy band: the statement opens the band, then two real settings rows
+   carry the proof. The rows are one card each so the pair can use the width
+   without turning into a single stretched list. */
+.privacy {
+  padding-block: var(--space-2xl) var(--space-3xl);
+}
+
+html[data-theme="dark"] .privacy {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.privacy-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2xl);
+}
+
+.privacy-head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap-columns);
+  align-items: start;
+}
+
+.privacy-head h2 {
+  grid-column: 1 / span 7;
+  max-width: 11ch;
+}
+
+.privacy-copy {
+  display: grid;
+  grid-column: 9 / -1;
+  gap: var(--space-lg);
+  padding-top: var(--space-xs);
+}
+
+.privacy-copy .lead {
+  max-width: 34ch;
+  color: var(--color-ink-2);
+}
+
+.privacy-copy p + p {
+  max-width: 34ch;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: var(--text-md);
+}
+
+.privacy-evidence {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: var(--gap-columns);
+  row-gap: var(--space-md);
+}
+
+.privacy-proof {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: stretch;
+  gap: var(--gap-columns);
+}
+
+.privacy-proof .privacy-settings {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+}
+
+.privacy-proof .privacy-row {
+  height: 100%;
+}
+
+.privacy-note {
+  grid-column: 2 / -1;
+  max-width: 56ch;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+@media (max-width: 1023px) {
+  .privacy-head {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-lg);
+  }
+
+  .privacy-head h2,
+  .privacy-copy {
+    grid-column: 1 / -1;
+  }
+
+  .privacy-copy {
+    max-width: 38rem;
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 820px) {
+  .privacy {
+    padding-block: var(--space-2xl);
+  }
+
+  .privacy-head h2 {
+    max-width: 14ch;
+  }
+
+  .privacy-evidence,
+  .privacy-proof {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .privacy-proof {
+    gap: var(--space-sm);
+  }
+
+  .privacy-note {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 520px) {
+  .privacy-copy .lead,
+  .privacy-copy p + p,
+  .privacy-note {
+    max-width: none;
   }
 }

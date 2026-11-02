@@ -22,8 +22,8 @@
   <link rel="icon" type="image/svg+xml" href="assets/mellary-symbol.svg">
   <link rel="icon" type="image/png" sizes="1024x1024" href="assets/mellary-app-icon.png">
   <link rel="apple-touch-icon" href="assets/mellary-app-icon.png">
-  <link rel="stylesheet" href="styles.css?v=20261102-63">
-  <script src="app.js?v=20261102-50" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261102-64">
+  <script src="app.js?v=20261102-51" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main" data-i18n="skip">Перейти до вмісту</a>
@@ -192,7 +192,7 @@
                     <div class="medication-card medication-card--capsule"><span class="medication-card-icon medication-card-icon--capsule"></span><span class="medication-card-copy"><strong>Kalcyra</strong><small data-i18n="medCapsuleDetails">Капсула • 25 мкг • Типово: 1 капс.</small></span><span class="mi medication-card-grip">&#xf6e3;</span><span class="mi medication-card-more">&#xf8d9;</span></div>
                   </div>
                 </div>
-                <p class="feature-note" data-i18n="insulinNamesNote">Назви ліків у прикладі вигадані — таких препаратів не існує.</p>
+                <p class="feature-note" data-i18n="insulinNamesNote">Назви ліків у прикладі вигадані. Таких препаратів не існує.</p>
               </div>
             </figure>
           </article>
@@ -267,32 +267,31 @@
 
     <section id="privacy" class="privacy" aria-labelledby="privacy-title">
       <div class="container privacy-inner">
-        <div class="privacy-text">
+        <div class="privacy-head">
+          <h2 id="privacy-title" data-i18n="privacyTitle">Щоденник на вашому пристрої.</h2>
           <div class="privacy-copy">
-            <span class="privacy-mark" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-            </span>
-            <h2 id="privacy-title" data-i18n="privacyTitle">Щоденник на вашому пристрої.</h2>
-          </div>
-          <div class="privacy-detail">
             <p class="lead" data-i18n="privacyText">Записи зберігаються локально. Для користування не потрібні обліковий запис чи інтернет.</p>
             <p data-i18n="backupText">Створюйте резервну копію та зберігайте її там, де вам зручно.</p>
           </div>
         </div>
-        <div class="privacy-art" aria-hidden="true">
-          <div class="privacy-settings">
-            <div class="privacy-row">
-              <span class="mi privacy-row-icon">&#xf0156;</span>
-              <span class="privacy-row-copy"><strong data-i18n="privacyBackupRow">Копії та відновлення</strong><small data-i18n="privacyBackupSubtitle">Ручний експорт і автоматичні копії</small></span>
-              <span class="mi privacy-row-chevron">&#xf63b;</span>
+        <div class="privacy-evidence">
+          <div class="privacy-proof" aria-hidden="true">
+            <div class="privacy-settings">
+              <div class="privacy-row">
+                <span class="mi privacy-row-icon">&#xf0156;</span>
+                <span class="privacy-row-copy"><strong data-i18n="privacyBackupRow">Копії та відновлення</strong><small data-i18n="privacyBackupSubtitle">Ручний експорт і автоматичні копії</small></span>
+                <span class="mi privacy-row-chevron">&#xf63b;</span>
+              </div>
             </div>
-            <div class="privacy-divider"></div>
-            <div class="privacy-row">
-              <span class="mi privacy-row-icon">&#xf0207;</span>
-              <span class="privacy-row-copy"><strong data-i18n="privacySyncRow">Локальна синхронізація</strong><small data-i18n="privacySyncSubtitle">Передавайте дані між пристроями у вашій мережі</small></span>
-              <span class="mi privacy-row-chevron">&#xf63b;</span>
+            <div class="privacy-settings">
+              <div class="privacy-row">
+                <span class="mi privacy-row-icon">&#xf0207;</span>
+                <span class="privacy-row-copy"><strong data-i18n="privacySyncRow">Локальна синхронізація</strong><small data-i18n="privacySyncSubtitle">Передавайте дані між пристроями у вашій мережі</small></span>
+                <span class="mi privacy-row-chevron">&#xf63b;</span>
+              </div>
             </div>
           </div>
+          <p class="privacy-note" data-i18n="privacySyncNote">Перед локальною синхронізацією обидва пристрої показують код перевірки.</p>
         </div>
       </div>
     </section>
