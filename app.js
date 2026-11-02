@@ -12,15 +12,101 @@ const copy = {
     scroll: 'Дізнатися більше',
     featuresTitle: 'Що вміє застосунок.',
     featuresDemo: 'Фрагменти інтерфейсу з демонстраційними записами.',
+    reminders: 'Нагадування',
+    noReminders: 'Нагадування не встановлено',
+    foodDatabase: 'База їжі',
+    foodDatabaseCount: '4 продукти',
+    foodFolders: 'Теки',
+    medicationsSettings: 'Інсулін і ліки',
     uiGlucose: 'Глюкоза',
+    editEntry: 'Редагування запису',
+    carbsXe: 'Спожиті вуглеводи',
+    insulinUnitsShort: 'од.',
+    medTakenOne: '1 таб.',
+    fieldOrder: 'Порядок полів',
+    save: 'Зберегти',
+    deleteEntry: 'Видалити запис',
+    statistics: 'Статистика',
+    statsDateRange: '06.04 – 12.04',
+    statsAverageValue: '6.8',
+    statsGlucoseTitle: 'Глюкоза',
+    statsGlucoseSubtitle: 'Середнє, діапазон і варіабельність за категоріями.',
+    statsAverageGlucose: 'Середній рівень глюкози',
+    statsReadingsBadge: '21 вимірювання',
+    statsActiveDaysBadge: '7 активних днів',
+    statsMinimum: 'Мінімум',
+    statsMinimumValue: '3.2',
+    statsMaximum: 'Максимум',
+    statsMaximumValue: '10.4',
+    statsHba1c: 'Розрахунковий HbA1c',
+    statsHba1cValue: '5.9%',
+    statsHba1cRef: 'Орієнтир: ≤ 7.9%',
+    statsGmiValue: '6.2%',
+    statsGmiRef: 'Орієнтир: ≤ 7.6%',
+    statsCv: 'Варіабельність (CV)',
+    statsCvValue: '23%',
+    statsCvRef: 'Орієнтир: <36%',
+    statsSdValue: '1.6',
+    statsSdRef: 'Орієнтир: ≤ 2.0 mmol/L',
+    statsEstimateDisclaimer: 'Оцінки з ваших записів можуть відрізнятися від лабораторного результату.',
+    statsInsulinSubtitle: 'Усього інсуліну за днями й типами.',
+    statsTotalPeriod: 'Усього за період',
+    statsInsulinTotal: '4',
+    statsOneActiveDay: '1 активний день',
+    statsAvgPerDay: 'Середнє за день',
+    statsMaxPerDay: 'Макс. за день',
+    statsInsulinDailyAverage: '4',
+    statsInsulinDailyMax: '4',
+    statsDistributionByType: 'Розподіл за типами',
+    statsTypeAverage: 'Середнє за день 4 од.',
+    statsInsulinTypeTotal: '4 од.',
+    statsMedicationsTitle: 'Ліки',
+    statsMedicationsSubtitle: 'Ліки, внесені за вибраний період.',
+    statsMedicationEntries: 'Записи про ліки',
+    statsMedicationEntryTotal: '1',
+    statsOneMedication: '1 препарат',
+    statsMedicationQuantity: '1 таб.',
+    statsOneIntake: '1 прийом',
+    statsKetonesSubtitle: 'Кетони за вибраний період.',
+    statsKetoneAverage: 'Сер.',
+    statsKetoneAverageValue: '0.2',
+    statsKetoneMaximumValue: '0.2',
+    statsKetoneMinimumValue: '0.2',
+    statsKetoneReadings: 'Вимірювань',
+    statsKetoneReadingsValue: '1',
+    statsKetoneReadingUnit: 'вимірювання',
+    statsHypo: 'Гіпоглікемія',
+    statsByCategory: 'За категоріями записів',
+    statsByCategoryDescription: 'Середнє, діапазон і варіабельність для кожної категорії записів.',
+    statsBreakfast: 'Сніданок',
+    statsBreakfastValue: '7.5',
+    statsSevenEntries: '7 записів',
+    statsBreakfastRange: '3.2 – 10.4',
+    statsLunch: 'Обід',
+    statsLunchValue: '6.4',
+    statsLunchRange: '5.8 – 6.8',
+    statsDinner: 'Вечеря',
+    statsDinnerValue: '6.4',
+    statsDinnerRange: '5.8 – 6.8',
+    statsCategoryDistribution: 'Розподіл за категоріями',
+    statsCategoryDistributionDescription: 'Розподіл глюкози за категоріями й зонами.',
+    navDiary: 'Журнал',
+    navGraph: 'Графік',
+    navSettings: 'Параметри',
+    uiDateLabel: 'Дата',
+    uiTimeLabel: 'Час',
+    uiDateShort: '12 квіт.',
+    uiTimeValue: '19:10',
+    uiEntryCategory: 'Категорія запису',
+    entryCategoryAfterDinner: 'Після вечері',
     glucoseFieldLabel: 'Рівень глюкози',
     uiKetones: 'Кетони',
     ketonesOptional: 'необов’язково',
     glucoseUnitLabel: 'mmol/L',
     uiInTarget: 'У цілі',
     uiOptional: 'Необов’язково',
-    glucoseDemoValue: '6,4',
-    ketonesDemoValue: '0,2',
+    glucoseDemoValue: '6.4',
+    ketonesDemoValue: '0.2',
     foodEggs: 'Яєчня з тостом',
     foodEggsNutrition: 'В 9.8 г / 100 г · 138 ккал',
     foodEggsMeasure: 'Порція 250 г',
@@ -28,7 +114,7 @@ const copy = {
     foodEggsCarbs: '20 г вуглеводів',
     foodBerries: 'Ягоди',
     foodBerriesNutrition: 'В 10 г / 100 г · 57 ккал',
-    foodBerriesMeasure: 'Грами 1 г',
+    foodBerriesMeasure: 'Порція 100 г',
     foodBerriesPortion: '100 г',
     foodBerriesCarbs: '10 г вуглеводів',
     foodToast: 'Хліб цільнозерновий',
@@ -39,12 +125,15 @@ const copy = {
     foodOatmealMeasure: 'Миска 280 г',
     foodToastPortion: '1 скибка',
     foodToastCarbs: '13 г вуглеводів',
+    foodSearch: 'Пошук їжі',
     uiAddFood: 'Додати продукт',
     uiInsulin: 'Інсулін',
     uiOtherMeds: 'Інші ліки',
     uiInsulinUnit: 'Інсулін, од.',
     medUnits: 'Інсулін • од.',
     medTablet: 'Таблетка',
+    medTabletDetails: 'Таблетка • 500 мг • Типово: 1 табл.',
+    medCapsuleDetails: 'Капсула • 25 мкг • Типово: 1 капс.',
     uiNote: 'Нотатка',
     uiDate: '12 квітня',
     noteText: 'Після прогулянки заварила чай і переглянула записи за день.',
@@ -54,18 +143,25 @@ const copy = {
     statsDistribution: 'Розподіл рівнів глюкози',
     statsDistributionDescription: 'Розподіл вимірювань за діапазонами глюкози.',
     statsPeriod: '7 днів',
-    statsAverageValue: '6,4',
+    statsDemoRange: '06.04 – 12.04',
     statsInRange: 'У діапазоні',
     statsBelowTarget: 'Нижче діапазону',
     statsAboveTarget: 'Вище діапазону',
     statsReadings: 'вимірювання',
     statsAverage: 'Середнє',
+    statsPeriodWeek: 'Тиждень',
+    statsPeriodTwoWeeks: '2 тижні',
+    statsPeriodMonth: 'Місяць',
+    statsPeriodThreeMonths: '3 міс.',
+    statsPeriodCustom: 'Власний',
     uiRemindAfter: 'Нагадати через',
     uiHours: 'Години',
     uiMinutes: 'Хвилини',
     uiReminderHint: 'Оберіть, коли нагадати після запису.',
     uiCancel: 'Скасувати',
     uiApply: 'Застосувати',
+    reminderAfter30: 'Через 30 хв',
+    reminderFiresAt: '19:40 · 12 квіт.',
     privacyBackupRow: 'Копії та відновлення',
     privacyBackupSubtitle: 'Ручний експорт і автоматичні копії',
     privacySyncRow: 'Локальна синхронізація',
@@ -91,12 +187,12 @@ const copy = {
     soon: 'Згодом',
     madeInUkraine: 'Зроблено в Україні',
     backTop: 'На початок',
-    glucoseSceneAlt: 'Поле глюкози зі значенням 6,4 ммоль на літр і поле кетонів зі значенням 0,2 ммоль на літр.',
-    foodSceneAlt: 'Демонстраційний список їжі: яєчня з тостом, ягоди, хліб цільнозерновий і вівсяна каша з фотографіями.',
-    insulinSceneAlt: 'Демонстраційні картки з вигаданими назвами ліків: Velkora, Nyvetra, Orvelis, Metuvia і Kalcyra.',
-    notesSceneAlt: 'Нотатка: після прогулянки заварила чай і переглянула записи за день. Додано фото стола з чаєм і надрукованими фотографіями.',
-    dataSceneAlt: 'Графік середніх показників глюкози за днями. Розподіл: нижче діапазону 1 із 21 вимірювання, у діапазоні 17, вище діапазону 3.',
-    reminderSceneAlt: 'Вікно нагадування: нуль годин і нуль хвилин, дії скасувати або застосувати.'
+    glucoseSceneAlt: 'Поля рівня глюкози й кетонів, а також дата, час і категорія запису.',
+    foodSceneAlt: 'Пошук і список продуктів із демонстраційними порціями та вмістом вуглеводів.',
+    insulinSceneAlt: 'Типи інсуліну й інші ліки з дозами та формами випуску.',
+    notesSceneAlt: 'Поле нотатки й додане фото до запису.',
+    dataSceneAlt: 'Вибір періоду, графік середніх значень глюкози й розподіл вимірювань за зонами.',
+    reminderSceneAlt: 'Активне нагадування й вікно вибору годин і хвилин.'
   },
   en: {
     title: 'Mellary: diabetes diary',
@@ -111,7 +207,93 @@ const copy = {
     scroll: 'Discover more',
     featuresTitle: 'What the app can do.',
     featuresDemo: 'Interface details with demonstration entries.',
+    reminders: 'Reminders',
+    noReminders: 'No reminder set',
+    foodDatabase: 'Food database',
+    foodDatabaseCount: '4 foods',
+    foodFolders: 'Folders',
+    medicationsSettings: 'Insulin and medications',
     uiGlucose: 'Glucose',
+    editEntry: 'Edit entry',
+    carbsXe: 'Carbs consumed',
+    insulinUnitsShort: 'I.U.',
+    medTakenOne: '1 tablet',
+    fieldOrder: 'Field order',
+    save: 'Save',
+    deleteEntry: 'Delete entry',
+    statistics: 'Stats',
+    statsDateRange: '06.04 – 12.04',
+    statsAverageValue: '122',
+    statsGlucoseTitle: 'Glucose',
+    statsGlucoseSubtitle: 'Average, range, and variation by entry category.',
+    statsAverageGlucose: 'Average glucose',
+    statsReadingsBadge: '21 readings',
+    statsActiveDaysBadge: '7 active days',
+    statsMinimum: 'Minimum',
+    statsMinimumValue: '58',
+    statsMaximum: 'Maximum',
+    statsMaximumValue: '187',
+    statsHba1c: 'Estimated HbA1c',
+    statsHba1cValue: '5.9%',
+    statsHba1cRef: 'Reference: ≤ 7.9%',
+    statsGmiValue: '6.2%',
+    statsGmiRef: 'Reference: ≤ 7.6%',
+    statsCv: 'Variability (CV)',
+    statsCvValue: '23%',
+    statsCvRef: 'Reference: <36%',
+    statsSdValue: '1.6',
+    statsSdRef: 'Reference: ≤ 2.0 mmol/L',
+    statsEstimateDisclaimer: 'Estimates are based on your recorded readings and may not match a laboratory result.',
+    statsInsulinSubtitle: 'Total insulin and its distribution by day and type.',
+    statsTotalPeriod: 'Total for period',
+    statsInsulinTotal: '4',
+    statsOneActiveDay: '1 active day',
+    statsAvgPerDay: 'Avg per day',
+    statsMaxPerDay: 'Max per day',
+    statsInsulinDailyAverage: '4',
+    statsInsulinDailyMax: '4',
+    statsDistributionByType: 'Distribution by type',
+    statsTypeAverage: 'Avg per day 4 units',
+    statsInsulinTypeTotal: '4 units',
+    statsMedicationsTitle: 'Medications',
+    statsMedicationsSubtitle: 'Medications recorded during the selected period.',
+    statsMedicationEntries: 'Medication entries',
+    statsMedicationEntryTotal: '1',
+    statsOneMedication: '1 medication',
+    statsMedicationQuantity: '1 tabs',
+    statsOneIntake: '1 medication entry',
+    statsKetonesSubtitle: 'Ketone readings during the selected period.',
+    statsKetoneAverage: 'Avg',
+    statsKetoneAverageValue: '0.2',
+    statsKetoneMaximumValue: '0.2',
+    statsKetoneMinimumValue: '0.2',
+    statsKetoneReadings: 'Readings',
+    statsKetoneReadingsValue: '1',
+    statsKetoneReadingUnit: 'reading',
+    statsHypo: 'Hypoglycemia',
+    statsByCategory: 'By entry category',
+    statsByCategoryDescription: 'Average, range, and variation for each entry category.',
+    statsBreakfast: 'Breakfast',
+    statsBreakfastValue: '135',
+    statsSevenEntries: '7 entries',
+    statsBreakfastRange: '58 – 187',
+    statsLunch: 'Lunch',
+    statsLunchValue: '116',
+    statsLunchRange: '105 – 123',
+    statsDinner: 'Dinner',
+    statsDinnerValue: '116',
+    statsDinnerRange: '105 – 123',
+    statsCategoryDistribution: 'Category distribution',
+    statsCategoryDistributionDescription: 'How each category’s glucose readings are distributed across glucose zones.',
+    navDiary: 'Diary',
+    navGraph: 'Graph',
+    navSettings: 'Settings',
+    uiDateLabel: 'Date',
+    uiTimeLabel: 'Time',
+    uiDateShort: '12 Apr',
+    uiTimeValue: '7:10 PM',
+    uiEntryCategory: 'Entry category',
+    entryCategoryAfterDinner: 'After dinner',
     glucoseFieldLabel: 'Glucose level',
     uiKetones: 'Ketones',
     ketonesOptional: 'optional',
@@ -127,7 +309,7 @@ const copy = {
     foodEggsCarbs: '20 g carbs',
     foodBerries: 'Berries',
     foodBerriesNutrition: 'C 10 g / 100 g · 57 kcal',
-    foodBerriesMeasure: 'Grams 1 g',
+    foodBerriesMeasure: 'Portion 100 g',
     foodBerriesPortion: '100 g',
     foodBerriesCarbs: '10 g carbs',
     foodToast: 'Wholegrain bread',
@@ -138,12 +320,15 @@ const copy = {
     foodOatmealMeasure: 'Bowl 280 g',
     foodToastPortion: '1 slice',
     foodToastCarbs: '13 g carbs',
+    foodSearch: 'Search food',
     uiAddFood: 'Add food',
     uiInsulin: 'Insulin',
     uiOtherMeds: 'Other medications',
     uiInsulinUnit: 'Insulin, units',
     medUnits: 'Insulin • units',
     medTablet: 'Tablet',
+    medTabletDetails: 'Tablet • 500 mg • Usually: 1 tab',
+    medCapsuleDetails: 'Capsule • 25 mcg • Usually: 1 cap',
     uiNote: 'Note',
     uiDate: '12 April',
     noteText: 'After a walk I made tea and looked back over the day’s records.',
@@ -153,18 +338,25 @@ const copy = {
     statsDistribution: 'Glucose distribution',
     statsDistributionDescription: 'How your readings are distributed across glucose zones.',
     statsPeriod: '7 days',
-    statsAverageValue: '115',
+    statsDemoRange: '06.04 – 12.04',
     statsInRange: 'In target range',
     statsBelowTarget: 'Below target range',
     statsAboveTarget: 'Above target range',
     statsReadings: 'readings',
     statsAverage: 'Average',
+    statsPeriodWeek: 'Week',
+    statsPeriodTwoWeeks: '2 weeks',
+    statsPeriodMonth: 'Month',
+    statsPeriodThreeMonths: '3 mo',
+    statsPeriodCustom: 'Custom',
     uiRemindAfter: 'Remind me after',
     uiHours: 'Hours',
     uiMinutes: 'Minutes',
     uiReminderHint: 'Choose how long after the entry to be reminded.',
     uiCancel: 'Cancel',
     uiApply: 'Apply',
+    reminderAfter30: 'After 30 min',
+    reminderFiresAt: '7:40 PM · 12 Apr',
     privacyBackupRow: 'Backup and restore',
     privacyBackupSubtitle: 'Manual exports and automatic backups',
     privacySyncRow: 'Local sync',
@@ -190,14 +382,15 @@ const copy = {
     soon: 'Coming later',
     madeInUkraine: 'Made in Ukraine',
     backTop: 'Back to top',
-    glucoseSceneAlt: 'Glucose field at 115 milligrams per decilitre and ketones field at 0.2 millimoles per litre.',
-    foodSceneAlt: 'Demonstration food list with eggs and toast, berries, wholegrain bread, and oatmeal, each with a photograph.',
-    insulinSceneAlt: 'Demonstration cards with fictional medication names: Velkora, Nyvetra, Orvelis, Metuvia and Kalcyra.',
-    notesSceneAlt: 'Note: after a walk I made tea and looked back over the day’s records. A photo of the table with tea and printed photographs is attached.',
-    dataSceneAlt: 'Daily average glucose chart. Distribution: below target range 1 of 21 readings, in target range 17, above target range 3.',
-    reminderSceneAlt: 'Reminder window set to zero hours and zero minutes, with cancel and apply actions.'
+    glucoseSceneAlt: 'Glucose and ketones fields with the entry date, time and category.',
+    foodSceneAlt: 'Food search and a list with demonstration portions and carbohydrate amounts.',
+    insulinSceneAlt: 'Insulin and other medication types with doses and forms.',
+    notesSceneAlt: 'Note field and an attached photo for the entry.',
+    dataSceneAlt: 'Period filter, daily average glucose graph and distribution of readings by zone.',
+    reminderSceneAlt: 'An active reminder and the hour and minute picker.'
   }
 };
+
 
 let language = 'uk';
 
@@ -215,11 +408,11 @@ function formatGlucose(mmol) {
 }
 
 // Daily demo averages for seven days. Values stay clear of 6.7 and 6.9.
-const dailyAverages = [6.4, 7.9, 5.4, 7.6, 5.8, 8.0, 6.2];
+const dailyAverages = [6.4, 7.9, 5.4, 7.6, 5.8, 8.0, 6.4];
 
 // Same zone split as GlucoseThresholds.classify: low below 4.0, high above 10.0.
 function glucoseZone(mmol) {
-  if (mmol < 4) return 'low';
+  if (mmol < 3.9) return 'hypo';
   if (mmol <= 10) return 'target';
   return 'high';
 }
@@ -236,6 +429,7 @@ function renderDailyChart() {
   });
 
   const plot = document.querySelector('.chart-plot');
+  if (!plot) return;
   const svg = plot.querySelector('svg');
   const width = plot.clientWidth;
   if (!width) return;
@@ -280,14 +474,15 @@ function renderDailyChart() {
     const date = document.createElement('span');
     value.className = `zone-${zone}`;
     value.textContent = formatGlucose(averages[i]);
-    date.textContent = `${20 + i}.10`;
+    date.textContent = `${6 + i}.4`;
     column.append(value, date);
     values.appendChild(column);
   }
 }
-if ('ResizeObserver' in window) {
-  new ResizeObserver(renderDailyChart).observe(document.querySelector('.chart-plot'));
-} else {
+const chartPlot = document.querySelector('.chart-plot');
+if (chartPlot && 'ResizeObserver' in window) {
+  new ResizeObserver(renderDailyChart).observe(chartPlot);
+} else if (chartPlot) {
   window.addEventListener('resize', renderDailyChart);
 }
 
@@ -317,7 +512,11 @@ function render() {
     element.setAttribute('aria-label', c[element.dataset.sceneLabel]);
   });
 
-  // FoodItemDao orders the catalog by favorite, then by name in the active locale.
+  // The captured food catalog order is kept as-is: favorite products first,
+  // then the remaining products in the app's current order.
+  // FoodItemDao orders the catalog by favorite, then by name in the active
+  // locale. The isolated demo has no favorites, so the visible order is the
+  // localized alphabetical order.
   const foodList = document.querySelector('.food-fragments');
   if (foodList) {
     [...foodList.children]
@@ -335,10 +534,6 @@ function render() {
 
   if (languageCode) languageCode.textContent = languageCodes[language];
   if (trigger) trigger.setAttribute('aria-label', `${c.language}: ${languageCodes[language]}`);
-
-  document.querySelectorAll('.screen-image').forEach((image) => {
-    image.src = screenAsset(image.dataset.screen);
-  });
 
   document.querySelectorAll('.hero-display').forEach((image) => {
     image.setAttribute('href', screenAsset('diary'));

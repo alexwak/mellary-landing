@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="uk" data-theme="light">
 <head>
   <meta charset="utf-8">
@@ -22,8 +22,8 @@
   <link rel="icon" type="image/svg+xml" href="assets/mellary-symbol.svg">
   <link rel="icon" type="image/png" sizes="1024x1024" href="assets/mellary-app-icon.png">
   <link rel="apple-touch-icon" href="assets/mellary-app-icon.png">
-  <link rel="stylesheet" href="styles.css?v=20261102-42">
-  <script src="app.js?v=20261102-30" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261102-63">
+  <script src="app.js?v=20261102-50" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main" data-i18n="skip">Перейти до вмісту</a>
@@ -114,19 +114,37 @@
               <h3 data-i18n="card1Title">Глюкоза й кетони</h3>
               <p class="feature-text" data-i18n="card1Text">Записуйте показник і час вимірювання. Кетони можна додати, коли є результат тесту.</p>
             </div>
-            <figure class="feature-visual feature-visual--glucose" role="img" data-scene-label="glucoseSceneAlt" aria-label="Поле глюкози зі значенням 6,4 ммоль на літр і поле кетонів зі значенням 0,2 ммоль на літр.">
-              <div class="entry-fields" aria-hidden="true">
-                <div class="entry-field">
-                  <span class="entry-field-label" data-i18n="glucoseFieldLabel">Рівень глюкози</span>
-                  <span class="mi entry-field-icon">&#xf03b4;</span>
-                  <span data-i18n="glucoseDemoValue">6,4</span><span class="entry-field-unit" data-i18n="glucoseUnitLabel">mmol/L</span>
-                </div>
-                <div class="ketones-block">
-                  <div class="ketones-heading"><span class="mi ketones-heading-icon">&#xf012f;</span><strong data-i18n="uiKetones">Кетони</strong><small data-i18n="ketonesOptional">необов’язково</small><span class="mi ketones-chevron">&#xf71f;</span></div>
-                  <div class="entry-field">
-                    <span class="entry-field-label" data-i18n="uiKetones">Кетони</span>
-                    <span class="mi entry-field-icon">&#xf012f;</span>
-                    <span data-i18n="ketonesDemoValue">0,2</span><span class="entry-field-unit">mmol/L</span><span class="mi entry-field-info">&#xf815;</span>
+            <figure class="feature-visual feature-visual--glucose" role="img" data-scene-label="glucoseSceneAlt" aria-label="Поля глюкози й кетонів із контекстом запису.">
+              <div class="key-block key-block--fields" aria-hidden="true">
+                <div class="glucose-composition">
+                  <div class="entry-fields">
+                    <div class="entry-field entry-field--glucose">
+                      <span class="entry-field-label" data-i18n="glucoseFieldLabel">Рівень глюкози</span>
+                      <span class="mi entry-field-icon">&#xf03b4;</span>
+                      <span data-i18n="glucoseDemoValue">6.4</span><span class="entry-field-unit" data-i18n="glucoseUnitLabel">mmol/L</span>
+                    </div>
+                    <div class="ketones-block">
+                      <div class="ketones-heading"><span class="mi ketones-heading-icon">&#xf012f;</span><strong data-i18n="uiKetones">Кетони</strong><small data-i18n="ketonesOptional">необов’язково</small><span class="mi ketones-chevron">&#xf71f;</span></div>
+                      <div class="entry-field">
+                        <span class="entry-field-label" data-i18n="uiKetones">Кетони</span>
+                        <span class="mi entry-field-icon">&#xf012f;</span>
+                        <span data-i18n="ketonesDemoValue">0.2</span><span class="entry-field-unit">mmol/L</span><span class="mi entry-field-info">&#xf815;</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="entry-context entry-context--stack app-ui">
+                    <div class="entry-context-item">
+                      <span class="entry-context-plate mi">&#xf5fe;</span>
+                      <span class="entry-context-copy"><small data-i18n="uiDateLabel">Дата</small><strong data-i18n="uiDateShort">12 квіт.</strong></span>
+                    </div>
+                    <div class="entry-context-item">
+                      <span class="entry-context-plate mi">&#xf51a;</span>
+                      <span class="entry-context-copy"><small data-i18n="uiTimeLabel">Час</small><strong data-i18n="uiTimeValue">19:10</strong></span>
+                    </div>
+                    <div class="entry-context-item entry-context-item--wide">
+                      <span class="entry-context-plate mi">&#xf0108;</span>
+                      <span class="entry-context-copy"><small data-i18n="uiEntryCategory">Категорія запису</small><strong data-i18n="entryCategoryAfterDinner">Після вечері</strong></span>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -138,12 +156,18 @@
               <h3 data-i18n="card2Title">Їжа й вуглеводи</h3>
               <p class="feature-text" data-i18n="card2Text">Додавайте продукти з довідника, змінюйте порцію й кількість вуглеводів.</p>
             </div>
-            <figure class="feature-visual feature-visual--food" role="img" data-scene-label="foodSceneAlt" aria-label="Демонстраційний список їжі: яєчня з тостом, ягоди, хліб цільнозерновий і вівсяна каша з фотографіями.">
-              <div class="food-fragments app-ui" aria-hidden="true">
-                <div class="food-row"><img src="assets/food-eggs-candidate-v02.png" alt=""><div><strong data-i18n="foodEggs">Яєчня з тостом</strong><small data-i18n="foodEggsNutrition">В 9.8 г / 100 г · 138 ккал</small><small data-i18n="foodEggsMeasure">Порція 250 г</small></div><span class="mi food-more">&#xf8d9;</span></div>
-                <div class="food-row"><img src="assets/food-berries-candidate-v02.png" alt=""><div><strong data-i18n="foodBerries">Ягоди</strong><small data-i18n="foodBerriesNutrition">В 10 г / 100 г · 57 ккал</small></div><span class="mi food-more">&#xf8d9;</span></div>
-                <div class="food-row"><img src="assets/food-toast-candidate-v02.png" alt=""><div><strong data-i18n="foodToast">Хліб цільнозерновий</strong><small data-i18n="foodToastNutrition">В 43 г / 100 г · 250 ккал</small><small data-i18n="foodToastMeasure">Штука 30 г</small></div><span class="mi food-more">&#xf8d9;</span></div>
-                <div class="food-row"><img src="assets/food-oatmeal-candidate-v02.png" alt=""><div><strong data-i18n="foodOatmeal">Вівсяна каша</strong><small data-i18n="foodOatmealNutrition">В 16.2 г / 100 г · 108 ккал</small><small data-i18n="foodOatmealMeasure">Миска 280 г</small></div><span class="mi food-more">&#xf8d9;</span></div>
+            <figure class="feature-visual feature-visual--food" role="img" data-scene-label="foodSceneAlt" aria-label="Пошук і список продуктів.">
+              <div class="key-block key-block--food" aria-hidden="true">
+                <div class="food-toolbar app-ui">
+                  <div class="food-search"><span class="mi food-search-icon">&#xf013d;</span><span data-i18n="foodSearch">Пошук їжі</span></div>
+                  <span class="food-add mi">&#xf537;</span>
+                </div>
+                <div class="food-fragments app-ui">
+                  <div class="food-row"><img src="assets/food-eggs-candidate-v02.png" alt=""><div><strong data-i18n="foodEggs">Яєчня з тостом</strong><small data-i18n="foodEggsNutrition">В 9.8 г / 100 г · 138 ккал</small><small data-i18n="foodEggsMeasure">Порція 250 г</small></div><span class="mi food-more">&#xf8d9;</span></div>
+                  <div class="food-row"><img src="assets/food-berries-candidate-v02.png" alt=""><div><strong data-i18n="foodBerries">Ягоди</strong><small data-i18n="foodBerriesNutrition">В 10 г / 100 г · 57 ккал</small><small data-i18n="foodBerriesMeasure">Порція 100 г</small></div><span class="mi food-more">&#xf8d9;</span></div>
+                  <div class="food-row"><img src="assets/food-toast-candidate-v02.png" alt=""><div><strong data-i18n="foodToast">Хліб цільнозерновий</strong><small data-i18n="foodToastNutrition">В 43 г / 100 г · 250 ккал</small><small data-i18n="foodToastMeasure">Штука 30 г</small></div><span class="mi food-more">&#xf8d9;</span></div>
+                  <div class="food-row"><img src="assets/food-oatmeal-candidate-v02.png" alt=""><div><strong data-i18n="foodOatmeal">Вівсяна каша</strong><small data-i18n="foodOatmealNutrition">В 16.2 г / 100 г · 108 ккал</small><small data-i18n="foodOatmealMeasure">Миска 280 г</small></div><span class="mi food-more">&#xf8d9;</span></div>
+                </div>
               </div>
             </figure>
           </article>
@@ -153,37 +177,23 @@
               <h3 data-i18n="card3Title">Інсулін і ліки</h3>
               <p class="feature-text" data-i18n="card3Text">Налаштуйте типи інсуліну й ліків, щоб швидко додавати їх до записів.</p>
             </div>
-            <figure class="feature-visual feature-visual--insulin" data-scene-label="insulinSceneAlt" aria-label="Демонстраційні картки з вигаданими назвами ліків: Velkora, Nyvetra, Orvelis, Metuvia і Kalcyra.">
-              <div class="medication-composition" aria-hidden="true">
-                <div class="medication-section-heading"><span class="mi">&#xf03aa;</span><strong data-i18n="uiInsulin">Інсулін</strong><b>3</b><span class="medication-add mi">&#xf537;</span></div>
-                <div class="medication-card medication-card--insulin medication-card--one">
-                  <span class="medication-card-icon medication-card-icon--insulin"></span>
-                  <span class="medication-card-copy"><strong>Velkora</strong><small data-i18n="medUnits">Інсулін • од.</small></span>
-                  <span class="mi medication-card-grip">&#xf6e3;</span><span class="mi medication-card-more">&#xf8d9;</span>
+            <figure class="feature-visual feature-visual--insulin" role="img" data-scene-label="insulinSceneAlt" aria-label="Список інсуліну й ліків.">
+              <div class="key-block key-block--meds" aria-hidden="true">
+                <div class="medication-composition app-ui">
+                  <div class="medication-column">
+                    <div class="medication-section-heading"><span class="mi">&#xf03aa;</span><strong data-i18n="uiInsulin">Інсулін</strong><b>3</b><span class="medication-add mi">&#xf537;</span></div>
+                    <div class="medication-card medication-card--insulin"><span class="medication-card-icon medication-card-icon--insulin"></span><span class="medication-card-copy"><strong>Velkora</strong><small data-i18n="medUnits">Інсулін • од.</small></span><span class="mi medication-card-grip">&#xf6e3;</span><span class="mi medication-card-more">&#xf8d9;</span></div>
+                    <div class="medication-card medication-card--insulin"><span class="medication-card-icon medication-card-icon--insulin"></span><span class="medication-card-copy"><strong>Nyvetra</strong><small data-i18n="medUnits">Інсулін • од.</small></span><span class="mi medication-card-grip">&#xf6e3;</span><span class="mi medication-card-more">&#xf8d9;</span></div>
+                    <div class="medication-card medication-card--insulin"><span class="medication-card-icon medication-card-icon--insulin"></span><span class="medication-card-copy"><strong>Orvelis</strong><small data-i18n="medUnits">Інсулін • од.</small></span><span class="mi medication-card-grip">&#xf6e3;</span><span class="mi medication-card-more">&#xf8d9;</span></div>
+                  </div>
+                  <div class="medication-column">
+                    <div class="medication-section-heading"><span class="mi">&#xf8b1;</span><strong data-i18n="uiOtherMeds">Інші ліки</strong><b>2</b><span class="medication-add mi">&#xf537;</span></div>
+                    <div class="medication-card medication-card--tablet"><span class="medication-card-icon medication-card-icon--tablet"></span><span class="medication-card-copy"><strong>Metuvia</strong><small data-i18n="medTabletDetails">Таблетка • 500 мг • Типово: 1 табл.</small></span><span class="mi medication-card-grip">&#xf6e3;</span><span class="mi medication-card-more">&#xf8d9;</span></div>
+                    <div class="medication-card medication-card--capsule"><span class="medication-card-icon medication-card-icon--capsule"></span><span class="medication-card-copy"><strong>Kalcyra</strong><small data-i18n="medCapsuleDetails">Капсула • 25 мкг • Типово: 1 капс.</small></span><span class="mi medication-card-grip">&#xf6e3;</span><span class="mi medication-card-more">&#xf8d9;</span></div>
+                  </div>
                 </div>
-                <div class="medication-card medication-card--insulin medication-card--two">
-                  <span class="medication-card-icon medication-card-icon--insulin"></span>
-                  <span class="medication-card-copy"><strong>Nyvetra</strong><small data-i18n="medUnits">Інсулін • од.</small></span>
-                  <span class="mi medication-card-grip">&#xf6e3;</span><span class="mi medication-card-more">&#xf8d9;</span>
-                </div>
-                <div class="medication-card medication-card--insulin medication-card--two">
-                  <span class="medication-card-icon medication-card-icon--insulin"></span>
-                  <span class="medication-card-copy"><strong>Orvelis</strong><small data-i18n="medUnits">Інсулін • од.</small></span>
-                  <span class="mi medication-card-grip">&#xf6e3;</span><span class="mi medication-card-more">&#xf8d9;</span>
-                </div>
-                <div class="medication-section-heading medication-section-heading--other"><span class="mi">&#xf8b1;</span><strong data-i18n="uiOtherMeds">Інші ліки</strong><b>2</b><span class="medication-add mi">&#xf537;</span></div>
-                <div class="medication-card medication-card--tablet medication-card--three">
-                  <span class="medication-card-icon medication-card-icon--tablet"></span>
-                  <span class="medication-card-copy"><strong>Metuvia</strong><small data-i18n="medTablet">Таблетка</small></span>
-                  <span class="mi medication-card-grip">&#xf6e3;</span><span class="mi medication-card-more">&#xf8d9;</span>
-                </div>
-                <div class="medication-card medication-card--tablet medication-card--four">
-                  <span class="medication-card-icon medication-card-icon--tablet"></span>
-                  <span class="medication-card-copy"><strong>Kalcyra</strong><small data-i18n="medTablet">Таблетка</small></span>
-                  <span class="mi medication-card-grip">&#xf6e3;</span><span class="mi medication-card-more">&#xf8d9;</span>
-                </div>
+                <p class="feature-note" data-i18n="insulinNamesNote">Назви ліків у прикладі вигадані — таких препаратів не існує.</p>
               </div>
-              <figcaption class="feature-note" data-i18n="insulinNamesNote">Назви ліків у прикладі вигадані — таких препаратів не існує.</figcaption>
             </figure>
           </article>
 
@@ -192,10 +202,12 @@
               <h3 data-i18n="card4Title">Нотатки й фото</h3>
               <p class="feature-text" data-i18n="card4Text">Додавайте нотатку або фото до запису.</p>
             </div>
-            <figure class="feature-visual feature-visual--notes" role="img" data-scene-label="notesSceneAlt" aria-label="Нотатка: після прогулянки заварила чай і переглянула записи за день. Додано фото стола з чаєм і надрукованими фотографіями.">
-              <div class="notes-composition">
-                <div class="entry-note" aria-hidden="true"><span class="entry-note-label" data-i18n="uiNote">Нотатка</span><span data-i18n="noteText">Після прогулянки заварила чай і переглянула записи за день.</span></div>
-                <div class="entry-photo" aria-hidden="true"><img src="assets/feature-note-photo-candidate-v01.webp" width="1448" height="1086" alt="" loading="lazy"><div class="entry-photo-actions"><span class="mi">&#xf689;</span><span class="mi">&#xf647;</span></div></div>
+            <figure class="feature-visual feature-visual--notes" role="img" data-scene-label="notesSceneAlt" aria-label="Нотатка й фото.">
+              <div class="key-block key-block--notes" aria-hidden="true">
+                <div class="notes-stack">
+                  <div class="entry-note"><span class="entry-note-label" data-i18n="uiNote">Нотатка</span><span data-i18n="noteText">Після прогулянки заварила чай і переглянула записи за день.</span></div>
+                  <div class="entry-photo"><img src="assets/feature-note-photo-candidate-v01.webp" width="1448" height="1086" alt=""><div class="entry-photo-actions"><span class="mi">&#xf689;</span><span class="mi">&#xf647;</span></div></div>
+                </div>
               </div>
             </figure>
           </article>
@@ -205,14 +217,23 @@
               <h3 data-i18n="dataTitle">Графік і статистика</h3>
               <p class="feature-text" data-i18n="dataText">Переглядайте середні показники та частку вимірювань у межах цілі.</p>
             </div>
-            <figure class="feature-visual feature-visual--data" role="img" data-scene-label="dataSceneAlt" aria-label="Графік середніх показників глюкози за днями. Нижче діапазону 1 із 21 вимірювання, у діапазоні 17, вище діапазону 3.">
-              <div class="stats-preview app-ui" aria-hidden="true">
-                <div class="stats-card"><div class="stats-heading stats-heading--compact"><span class="stats-icon mi">&#xf0174;</span><strong data-i18n="statsDaily">Середнє за день</strong></div>
-                  <div class="stats-chart"><div class="chart-axis"><span data-glucose-axis>9.0</span><span data-glucose-axis>6.5</span><span data-glucose-axis>4.0</span></div><div class="chart-plot"><svg viewBox="0 0 256 132" preserveAspectRatio="none" aria-hidden="true"><path class="chart-grid" d="M0 10H256 M0 66H256 M0 122H256"/><path class="chart-line"/><g class="chart-points"></g></svg></div><div></div><div class="chart-values"></div></div>
+            <figure class="feature-visual feature-visual--data" role="img" data-scene-label="dataSceneAlt" aria-label="Період, графік і розподіл рівнів глюкози.">
+              <div class="key-block key-block--stats" aria-hidden="true">
+                <div class="stats-period app-ui">
+                  <div class="stats-period-head">
+                    <span class="stats-period-icon mi">&#xf5fe;</span>
+                    <div class="stats-period-chips"><span class="is-active" data-i18n="statsPeriodWeek">Тиждень</span><span data-i18n="statsPeriodTwoWeeks">2 тижні</span><span data-i18n="statsPeriodMonth">Місяць</span><span data-i18n="statsPeriodThreeMonths">3 міс.</span></div>
+                  </div>
+                  <small class="stats-period-range" data-i18n="statsDemoRange">06.04 – 12.04</small>
                 </div>
-                <div class="stats-card"><div class="stats-heading"><span class="stats-icon mi">&#xf6d5;</span><div><strong data-i18n="statsDistribution">Розподіл рівнів глюкози</strong><small data-i18n="statsDistributionDescription">Розподіл вимірювань за діапазонами глюкози.</small></div></div>
-                  <div class="stats-bar"><span class="zone-low" style="--zone-count:1"></span><span class="zone-target" style="--zone-count:17"></span><span class="zone-high" style="--zone-count:3"></span></div>
-                  <div class="stats-zones"><div class="stats-zone"><span><i class="zone-low"></i><strong data-i18n="statsBelowTarget">Нижче діапазону</strong></span><b>1/21 (5%)</b></div><div class="stats-zone"><span><i class="zone-target"></i><strong data-i18n="statsInRange">У діапазоні</strong></span><b>17/21 (81%)</b></div><div class="stats-zone"><span><i class="zone-high"></i><strong data-i18n="statsAboveTarget">Вище діапазону</strong></span><b>3/21 (14%)</b></div></div>
+                <div class="stats-preview app-ui">
+                  <div class="stats-card"><div class="stats-heading stats-heading--compact"><span class="stats-icon mi">&#xf0174;</span><strong data-i18n="statsDaily">Середнє за день</strong></div>
+                    <div class="stats-chart"><div class="chart-axis"><span data-glucose-axis>9.0</span><span data-glucose-axis>6.5</span><span data-glucose-axis>4.0</span></div><div class="chart-plot"><svg viewBox="0 0 256 132" preserveAspectRatio="none" aria-hidden="true"><path class="chart-grid" d="M0 10H256 M0 66H256 M0 122H256"/><path class="chart-line"/><g class="chart-points"></g></svg></div><div></div><div class="chart-values"></div></div>
+                  </div>
+                  <div class="stats-card"><div class="stats-heading"><span class="stats-icon mi">&#xf6d5;</span><div><strong data-i18n="statsDistribution">Розподіл рівнів глюкози</strong><small data-i18n="statsDistributionDescription">Розподіл вимірювань за діапазонами глюкози.</small></div></div>
+                    <div class="stats-bar"><span class="zone-hypo" style="--zone-count:1"></span><span class="zone-target" style="--zone-count:17"></span><span class="zone-high" style="--zone-count:3"></span></div>
+                    <div class="stats-zones"><div class="stats-zone"><span><i class="zone-hypo"></i><strong data-i18n="statsHypo">Гіпоглікемія</strong></span><b>1/21 (5%)</b></div><div class="stats-zone"><span><i class="zone-target"></i><strong data-i18n="statsInRange">У діапазоні</strong></span><b>17/21 (81%)</b></div><div class="stats-zone"><span><i class="zone-high"></i><strong data-i18n="statsAboveTarget">Вище діапазону</strong></span><b>3/21 (14%)</b></div></div>
+                  </div>
                 </div>
               </div>
             </figure>
@@ -223,8 +244,20 @@
               <h3 data-i18n="remindersTitle">Нагадування</h3>
               <p class="feature-text" data-i18n="remindersText">Налаштуйте нагадування для запису або повторювану подію.</p>
             </div>
-            <figure class="feature-visual feature-visual--reminder" role="img" data-scene-label="reminderSceneAlt" aria-label="Вікно нагадування: нуль годин і нуль хвилин, дії скасувати або застосувати.">
-              <div class="reminder-preview app-ui" aria-hidden="true"><strong class="reminder-title" data-i18n="uiRemindAfter">Нагадати через</strong><div class="reminder-wheels"><div><b data-i18n="uiHours">Години</b><span>24</span><strong>00</strong><span>01</span></div><em>:</em><div><b data-i18n="uiMinutes">Хвилини</b><span>59</span><strong>00</strong><span>01</span></div></div><div class="reminder-hint"><span class="mi">&#xf012b;</span><span data-i18n="uiReminderHint">Оберіть, коли нагадати після запису.</span></div><div class="reminder-actions"><span data-i18n="uiCancel">Скасувати</span><span data-i18n="uiApply">Застосувати</span></div></div>
+            <figure class="feature-visual feature-visual--reminder" role="img" data-scene-label="reminderSceneAlt" aria-label="Нагадування й вікно вибору часу.">
+              <div class="key-block key-block--reminder" aria-hidden="true">
+                <div class="reminder-tile app-ui">
+                  <span class="reminder-tile-icon mi">&#xf002a;</span>
+                  <span class="reminder-tile-copy"><strong data-i18n="reminderAfter30">Через 30 хв</strong><small data-i18n="reminderFiresAt">19:40 · 12 квіт.</small></span>
+                  <span class="mi reminder-tile-remove">&#xf00eb;</span>
+                </div>
+                <div class="reminder-preview app-ui">
+                  <strong class="reminder-title" data-i18n="uiRemindAfter">Нагадати через</strong>
+                  <div class="reminder-wheels"><div><b data-i18n="uiHours">Години</b><span>24</span><strong>00</strong><span>01</span></div><em>:</em><div><b data-i18n="uiMinutes">Хвилини</b><span>59</span><strong>00</strong><span>01</span></div></div>
+                  <div class="reminder-hint"><span class="mi">&#xf012b;</span><span data-i18n="uiReminderHint">Оберіть, коли нагадати після запису.</span></div>
+                  <div class="reminder-actions"><span data-i18n="uiCancel">Скасувати</span><span data-i18n="uiApply">Застосувати</span></div>
+                </div>
+              </div>
             </figure>
           </article>
         </div>

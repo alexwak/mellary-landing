@@ -8,6 +8,18 @@ description: Reproduce Mellary Flutter app surfaces on the landing website as na
 Port the current Flutter UI, not a remembered or idealized version of it. The
 app is the source of truth; the website is a rebuild in web primitives.
 
+## Scope
+
+Feature demos are key components, not full screens. Show the single control,
+list, card, dialog, or small group that explains the feature. Do not reproduce
+top bars, bottom navigation, status areas, full editors, full statistics pages,
+empty phone edges, or repeated chrome. Keep each fragment at its natural
+app-like width (roughly 320–420 px) and let it grow to its real content height.
+Do not add a stage, frame, or decorative panel around it. Never place an app
+screenshot in the UI, whole or cropped; captures are references only. Images
+are reserved for real photographic content such as food, entry photos, and the
+mascot.
+
 ## Sources
 
 - Landing rules: `/Users/alexwak/Documents/Mellary Landing/AGENTS.md`, `DESIGN.md`.
