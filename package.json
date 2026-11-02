@@ -1,0 +1,13 @@
+{
+  "name": "mellary-landing",
+  "version": "1.0.0",
+  "description": "Двомовна адаптивна посадкова сторінка на HTML, CSS і JavaScript. Світла й темна теми підтримують системне налаштування та ручний вибір. Сайт не опубліковано.",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}

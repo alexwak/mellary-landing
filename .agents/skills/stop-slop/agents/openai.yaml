@@ -1,0 +1,4 @@
+interface:
+  display_name: "Stop Slop"
+  short_description: "Remove AI-style filler and cliches"
+  default_prompt: "Use $stop-slop to revise this prose so it sounds direct, specific, and human."

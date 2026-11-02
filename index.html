@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="uk" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mellary: щоденник для записів про діабет.">
+  <meta name="color-scheme" content="light dark">
+  <title>Mellary: щоденник діабету</title>
+  <script>
+    // Apply the saved or system theme before the first paint.
+    (() => {
+      let theme;
+      try {
+        theme = localStorage.getItem('mellary-theme');
+      } catch {}
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <link rel="icon" type="image/svg+xml" href="assets/mellary-symbol.svg">
+  <link rel="icon" type="image/png" sizes="1024x1024" href="assets/mellary-app-icon.png">
+  <link rel="apple-touch-icon" href="assets/mellary-app-icon.png">
+  <link rel="stylesheet" href="styles.css?v=20261102-42">
+  <script src="app.js?v=20261102-30" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main" data-i18n="skip">Перейти до вмісту</a>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Mellary">
+        <img src="assets/mellary-logo-blue.svg" alt="Mellary">
+      </a>
+      <div class="header-actions">
+        <div class="language-menu">
+          <button class="language-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="language-list" aria-label="Мова: УКР">
+            <span class="mi language-trigger-icon" aria-hidden="true">&#xf83f;</span>
+            <span class="language-trigger-code" data-language-code>УКР</span>
+            <span class="mi language-trigger-chevron" aria-hidden="true">&#xf720;</span>
+          </button>
+          <div class="language-popover" id="language-list" role="menu" aria-label="Мова" data-aria="language" hidden>
+            <button class="language-option" type="button" role="menuitemradio" aria-checked="true" data-lang="uk" lang="uk" tabindex="-1">
+              <span class="language-option-name">Українська</span>
+              <span class="mi language-option-check" aria-hidden="true">&#xf636;</span>
+            </button>
+            <button class="language-option" type="button" role="menuitemradio" aria-checked="false" data-lang="en" lang="en" tabindex="-1">
+              <span class="language-option-name">English</span>
+              <span class="mi language-option-check" aria-hidden="true">&#xf636;</span>
+            </button>
+          </div>
+        </div>
+        <button class="theme theme-switch" type="button" role="switch" aria-checked="false" aria-label="Темна тема" data-aria="themeSwitch">
+          <span class="theme-switch-track" aria-hidden="true">
+            <span class="theme-switch-icon theme-switch-icon-light"><span class="mi">&#xf852;</span></span>
+            <span class="theme-switch-icon theme-switch-icon-dark"><span class="mi">&#xf68c;</span></span>
+            <span class="theme-switch-thumb"></span>
+          </span>
+        </button>
+        <a class="header-cta" href="#testing" data-i18n="join">Долучитися</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <svg class="hero-scene hero-scene-panoramic" viewBox="0 0 2048 869" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><clipPath id="hero-panoramic-clip"><rect x="1575" y="190" width="238" height="516" rx="26"/></clipPath></defs>
+        <image href="assets/melly-hero-panoramic-unified-v1.webp" width="2048" height="869"/>
+        <image class="hero-display" href="assets/app-diary-demo.png?v=20261102-10" x="1575" y="190" width="238" height="516" preserveAspectRatio="none" clip-path="url(#hero-panoramic-clip)"/>
+      </svg>
+      <svg class="hero-scene hero-scene-wide" viewBox="0 0 1907 1280" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><clipPath id="hero-wide-clip"><rect x="1547" y="470" width="207" height="475" rx="25"/></clipPath></defs>
+        <image href="assets/melly-hero-wide-unified-v1.webp" width="1907" height="1280"/>
+        <image class="hero-display" href="assets/app-diary-demo.png?v=20261102-10" x="1547" y="470" width="207" height="475" preserveAspectRatio="none" clip-path="url(#hero-wide-clip)"/>
+      </svg>
+      <svg class="hero-scene hero-scene-portrait" viewBox="0 0 1143 2048" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><clipPath id="hero-portrait-clip"><rect x="778" y="1082" width="249" height="535" rx="30"/></clipPath></defs>
+        <image href="assets/melly-hero-portrait-posematched-v1.webp" width="1143" height="2048"/>
+        <image class="hero-display" href="assets/app-diary-demo.png?v=20261102-10" x="778" y="1082" width="249" height="535" preserveAspectRatio="none" clip-path="url(#hero-portrait-clip)"/>
+      </svg>
+      <svg class="hero-scene hero-scene-mobile" viewBox="0 480 1143 1568" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs><clipPath id="hero-mobile-clip"><rect x="778" y="1082" width="249" height="535" rx="30"/></clipPath></defs>
+        <image href="assets/melly-hero-portrait-posematched-v1.webp" width="1143" height="2048"/>
+        <image class="hero-display" href="assets/app-diary-demo.png?v=20261102-10" x="778" y="1082" width="249" height="535" preserveAspectRatio="none" clip-path="url(#hero-mobile-clip)"/>
+      </svg>
+      <div class="hero-shade"></div>
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <h1 id="hero-title" data-i18n="heroTitle">Місце для<br>ваших записів.</h1>
+          <p class="lead" data-i18n="heroText">Глюкоза, їжа, інсулін і нотатки в&nbsp;одному&nbsp;місці.</p>
+          <div class="hero-actions">
+            <a class="button button-light" href="#testing">
+              <span data-i18n="heroButton">Долучитися до тестування</span>
+              <span class="mi" aria-hidden="true">&#xf57a;</span>
+            </a>
+            <a class="hero-scroll" href="#features">
+              <span data-i18n="scroll">Дізнатися більше</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="features" aria-labelledby="features-title">
+      <div class="container">
+        <h2 id="features-title" class="visually-hidden" data-i18n="featuresTitle">Що вміє застосунок.</h2>
+
+        <div class="feature-list">
+          <article id="feature-glucose" class="feature-block" data-feature="glucose">
+            <div class="feature-copy">
+              <h3 data-i18n="card1Title">Глюкоза й кетони</h3>
+              <p class="feature-text" data-i18n="card1Text">Записуйте показник і час вимірювання. Кетони можна додати, коли є результат тесту.</p>
+            </div>
+            <figure class="feature-visual feature-visual--glucose" role="img" data-scene-label="glucoseSceneAlt" aria-label="Поле глюкози зі значенням 6,4 ммоль на літр і поле кетонів зі значенням 0,2 ммоль на літр.">
+              <div class="entry-fields" aria-hidden="true">
+                <div class="entry-field">
+                  <span class="entry-field-label" data-i18n="glucoseFieldLabel">Рівень глюкози</span>
+                  <span class="mi entry-field-icon">&#xf03b4;</span>
+                  <span data-i18n="glucoseDemoValue">6,4</span><span class="entry-field-unit" data-i18n="glucoseUnitLabel">mmol/L</span>
+                </div>
+                <div class="ketones-block">
+                  <div class="ketones-heading"><span class="mi ketones-heading-icon">&#xf012f;</span><strong data-i18n="uiKetones">Кетони</strong><small data-i18n="ketonesOptional">необов’язково</small><span class="mi ketones-chevron">&#xf71f;</span></div>
+                  <div class="entry-field">
+                    <span class="entry-field-label" data-i18n="uiKetones">Кетони</span>
+                    <span class="mi entry-field-icon">&#xf012f;</span>
+                    <span data-i18n="ketonesDemoValue">0,2</span><span class="entry-field-unit">mmol/L</span><span class="mi entry-field-info">&#xf815;</span>
+                  </div>
+                </div>
+              </div>
+            </figure>
+          </article>
+
+          <article id="feature-food" class="feature-block feature-block--reverse" data-feature="food">
+            <div class="feature-copy">
+              <h3 data-i18n="card2Title">Їжа й вуглеводи</h3>
+              <p class="feature-text" data-i18n="card2Text">Додавайте продукти з довідника, змінюйте порцію й кількість вуглеводів.</p>
+            </div>
+            <figure class="feature-visual feature-visual--food" role="img" data-scene-label="foodSceneAlt" aria-label="Демонстраційний список їжі: яєчня з тостом, ягоди, хліб цільнозерновий і вівсяна каша з фотографіями.">
+              <div class="food-fragments app-ui" aria-hidden="true">
+                <div class="food-row"><img src="assets/food-eggs-candidate-v02.png" alt=""><div><strong data-i18n="foodEggs">Яєчня з тостом</strong><small data-i18n="foodEggsNutrition">В 9.8 г / 100 г · 138 ккал</small><small data-i18n="foodEggsMeasure">Порція 250 г</small></div><span class="mi food-more">&#xf8d9;</span></div>
+                <div class="food-row"><img src="assets/food-berries-candidate-v02.png" alt=""><div><strong data-i18n="foodBerries">Ягоди</strong><small data-i18n="foodBerriesNutrition">В 10 г / 100 г · 57 ккал</small></div><span class="mi food-more">&#xf8d9;</span></div>
+                <div class="food-row"><img src="assets/food-toast-candidate-v02.png" alt=""><div><strong data-i18n="foodToast">Хліб цільнозерновий</strong><small data-i18n="foodToastNutrition">В 43 г / 100 г · 250 ккал</small><small data-i18n="foodToastMeasure">Штука 30 г</small></div><span class="mi food-more">&#xf8d9;</span></div>
+                <div class="food-row"><img src="assets/food-oatmeal-candidate-v02.png" alt=""><div><strong data-i18n="foodOatmeal">Вівсяна каша</strong><small data-i18n="foodOatmealNutrition">В 16.2 г / 100 г · 108 ккал</small><small data-i18n="foodOatmealMeasure">Миска 280 г</small></div><span class="mi food-more">&#xf8d9;</span></div>
+              </div>
+            </figure>
+          </article>
+
+          <article id="feature-insulin" class="feature-block" data-feature="insulin">
+            <div class="feature-copy">
+              <h3 data-i18n="card3Title">Інсулін і ліки</h3>
+              <p class="feature-text" data-i18n="card3Text">Налаштуйте типи інсуліну й ліків, щоб швидко додавати їх до записів.</p>
+            </div>
+            <figure class="feature-visual feature-visual--insulin" data-scene-label="insulinSceneAlt" aria-label="Демонстраційні картки з вигаданими назвами ліків: Velkora, Nyvetra, Orvelis, Metuvia і Kalcyra.">
+              <div class="medication-composition" aria-hidden="true">
+                <div class="medication-section-heading"><span class="mi">&#xf03aa;</span><strong data-i18n="uiInsulin">Інсулін</strong><b>3</b><span class="medication-add mi">&#xf537;</span></div>
+                <div class="medication-card medication-card--insulin medication-card--one">
+                  <span class="medication-card-icon medication-card-icon--insulin"></span>
+                  <span class="medication-card-copy"><strong>Velkora</strong><small data-i18n="medUnits">Інсулін • од.</small></span>
+                  <span class="mi medication-card-grip">&#xf6e3;</span><span class="mi medication-card-more">&#xf8d9;</span>
+                </div>
+                <div class="medication-card medication-card--insulin medication-card--two">
+                  <span class="medication-card-icon medication-card-icon--insulin"></span>
+                  <span class="medication-card-copy"><strong>Nyvetra</strong><small data-i18n="medUnits">Інсулін • од.</small></span>
+                  <span class="mi medication-card-grip">&#xf6e3;</span><span class="mi medication-card-more">&#xf8d9;</span>
+                </div>
+                <div class="medication-card medication-card--insulin medication-card--two">
+                  <span class="medication-card-icon medication-card-icon--insulin"></span>
+                  <span class="medication-card-copy"><strong>Orvelis</strong><small data-i18n="medUnits">Інсулін • од.</small></span>
+                  <span class="mi medication-card-grip">&#xf6e3;</span><span class="mi medication-card-more">&#xf8d9;</span>
+                </div>
+                <div class="medication-section-heading medication-section-heading--other"><span class="mi">&#xf8b1;</span><strong data-i18n="uiOtherMeds">Інші ліки</strong><b>2</b><span class="medication-add mi">&#xf537;</span></div>
+                <div class="medication-card medication-card--tablet medication-card--three">
+                  <span class="medication-card-icon medication-card-icon--tablet"></span>
+                  <span class="medication-card-copy"><strong>Metuvia</strong><small data-i18n="medTablet">Таблетка</small></span>
+                  <span class="mi medication-card-grip">&#xf6e3;</span><span class="mi medication-card-more">&#xf8d9;</span>
+                </div>
+                <div class="medication-card medication-card--tablet medication-card--four">
+                  <span class="medication-card-icon medication-card-icon--tablet"></span>
+                  <span class="medication-card-copy"><strong>Kalcyra</strong><small data-i18n="medTablet">Таблетка</small></span>
+                  <span class="mi medication-card-grip">&#xf6e3;</span><span class="mi medication-card-more">&#xf8d9;</span>
+                </div>
+              </div>
+              <figcaption class="feature-note" data-i18n="insulinNamesNote">Назви ліків у прикладі вигадані — таких препаратів не існує.</figcaption>
+            </figure>
+          </article>
+
+          <article id="feature-notes" class="feature-block feature-block--reverse" data-feature="notes">
+            <div class="feature-copy">
+              <h3 data-i18n="card4Title">Нотатки й фото</h3>
+              <p class="feature-text" data-i18n="card4Text">Додавайте нотатку або фото до запису.</p>
+            </div>
+            <figure class="feature-visual feature-visual--notes" role="img" data-scene-label="notesSceneAlt" aria-label="Нотатка: після прогулянки заварила чай і переглянула записи за день. Додано фото стола з чаєм і надрукованими фотографіями.">
+              <div class="notes-composition">
+                <div class="entry-note" aria-hidden="true"><span class="entry-note-label" data-i18n="uiNote">Нотатка</span><span data-i18n="noteText">Після прогулянки заварила чай і переглянула записи за день.</span></div>
+                <div class="entry-photo" aria-hidden="true"><img src="assets/feature-note-photo-candidate-v01.webp" width="1448" height="1086" alt="" loading="lazy"><div class="entry-photo-actions"><span class="mi">&#xf689;</span><span class="mi">&#xf647;</span></div></div>
+              </div>
+            </figure>
+          </article>
+
+          <article id="feature-data" class="feature-block feature-block--data" data-feature="data">
+            <div class="feature-copy">
+              <h3 data-i18n="dataTitle">Графік і статистика</h3>
+              <p class="feature-text" data-i18n="dataText">Переглядайте середні показники та частку вимірювань у межах цілі.</p>
+            </div>
+            <figure class="feature-visual feature-visual--data" role="img" data-scene-label="dataSceneAlt" aria-label="Графік середніх показників глюкози за днями. Нижче діапазону 1 із 21 вимірювання, у діапазоні 17, вище діапазону 3.">
+              <div class="stats-preview app-ui" aria-hidden="true">
+                <div class="stats-card"><div class="stats-heading stats-heading--compact"><span class="stats-icon mi">&#xf0174;</span><strong data-i18n="statsDaily">Середнє за день</strong></div>
+                  <div class="stats-chart"><div class="chart-axis"><span data-glucose-axis>9.0</span><span data-glucose-axis>6.5</span><span data-glucose-axis>4.0</span></div><div class="chart-plot"><svg viewBox="0 0 256 132" preserveAspectRatio="none" aria-hidden="true"><path class="chart-grid" d="M0 10H256 M0 66H256 M0 122H256"/><path class="chart-line"/><g class="chart-points"></g></svg></div><div></div><div class="chart-values"></div></div>
+                </div>
+                <div class="stats-card"><div class="stats-heading"><span class="stats-icon mi">&#xf6d5;</span><div><strong data-i18n="statsDistribution">Розподіл рівнів глюкози</strong><small data-i18n="statsDistributionDescription">Розподіл вимірювань за діапазонами глюкози.</small></div></div>
+                  <div class="stats-bar"><span class="zone-low" style="--zone-count:1"></span><span class="zone-target" style="--zone-count:17"></span><span class="zone-high" style="--zone-count:3"></span></div>
+                  <div class="stats-zones"><div class="stats-zone"><span><i class="zone-low"></i><strong data-i18n="statsBelowTarget">Нижче діапазону</strong></span><b>1/21 (5%)</b></div><div class="stats-zone"><span><i class="zone-target"></i><strong data-i18n="statsInRange">У діапазоні</strong></span><b>17/21 (81%)</b></div><div class="stats-zone"><span><i class="zone-high"></i><strong data-i18n="statsAboveTarget">Вище діапазону</strong></span><b>3/21 (14%)</b></div></div>
+                </div>
+              </div>
+            </figure>
+          </article>
+
+          <article id="feature-reminders" class="feature-block feature-block--reverse feature-block--reminder" data-feature="reminders">
+            <div class="feature-copy">
+              <h3 data-i18n="remindersTitle">Нагадування</h3>
+              <p class="feature-text" data-i18n="remindersText">Налаштуйте нагадування для запису або повторювану подію.</p>
+            </div>
+            <figure class="feature-visual feature-visual--reminder" role="img" data-scene-label="reminderSceneAlt" aria-label="Вікно нагадування: нуль годин і нуль хвилин, дії скасувати або застосувати.">
+              <div class="reminder-preview app-ui" aria-hidden="true"><strong class="reminder-title" data-i18n="uiRemindAfter">Нагадати через</strong><div class="reminder-wheels"><div><b data-i18n="uiHours">Години</b><span>24</span><strong>00</strong><span>01</span></div><em>:</em><div><b data-i18n="uiMinutes">Хвилини</b><span>59</span><strong>00</strong><span>01</span></div></div><div class="reminder-hint"><span class="mi">&#xf012b;</span><span data-i18n="uiReminderHint">Оберіть, коли нагадати після запису.</span></div><div class="reminder-actions"><span data-i18n="uiCancel">Скасувати</span><span data-i18n="uiApply">Застосувати</span></div></div>
+            </figure>
+          </article>
+        </div>
+        <p class="demo-note" data-i18n="featuresDemo">Фрагменти інтерфейсу з демонстраційними записами.</p>
+      </div>
+    </section>
+
+    <section id="privacy" class="privacy" aria-labelledby="privacy-title">
+      <div class="container privacy-inner">
+        <div class="privacy-text">
+          <div class="privacy-copy">
+            <span class="privacy-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <h2 id="privacy-title" data-i18n="privacyTitle">Щоденник на вашому пристрої.</h2>
+          </div>
+          <div class="privacy-detail">
+            <p class="lead" data-i18n="privacyText">Записи зберігаються локально. Для користування не потрібні обліковий запис чи інтернет.</p>
+            <p data-i18n="backupText">Створюйте резервну копію та зберігайте її там, де вам зручно.</p>
+          </div>
+        </div>
+        <div class="privacy-art" aria-hidden="true">
+          <div class="privacy-settings">
+            <div class="privacy-row">
+              <span class="mi privacy-row-icon">&#xf0156;</span>
+              <span class="privacy-row-copy"><strong data-i18n="privacyBackupRow">Копії та відновлення</strong><small data-i18n="privacyBackupSubtitle">Ручний експорт і автоматичні копії</small></span>
+              <span class="mi privacy-row-chevron">&#xf63b;</span>
+            </div>
+            <div class="privacy-divider"></div>
+            <div class="privacy-row">
+              <span class="mi privacy-row-icon">&#xf0207;</span>
+              <span class="privacy-row-copy"><strong data-i18n="privacySyncRow">Локальна синхронізація</strong><small data-i18n="privacySyncSubtitle">Передавайте дані між пристроями у вашій мережі</small></span>
+              <span class="mi privacy-row-chevron">&#xf63b;</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="testing" class="footer"><div class="wrap"><div class="footer-main"><img class="app-icon" src="assets/mellary-app-icon.png" alt=""><h2 data-i18n="testingTitle">Долучайтеся до<br>тестування mellary.</h2><p data-i18n="testingText">Посилання на тестування з’являться тут, коли вони будуть готові.</p><div class="store-buttons"><button class="store" type="button" disabled><img class="store-icon store-icon--android" src="assets/android-icon.svg" alt=""><span><small data-i18n="soon">Згодом</small><strong>Android</strong></span></button><button class="store" type="button" disabled><img class="store-icon store-icon--ios" src="assets/ios-icon.svg" alt=""><span><small data-i18n="soon">Згодом</small><strong>iOS</strong></span></button></div></div><div class="footer-bottom"><div class="origin-badge"><span class="origin-flag" aria-hidden="true"><span></span><span></span></span><span data-i18n="madeInUkraine">Зроблено в Україні</span></div><a href="#top"><span data-i18n="backTop">На початок</span><span class="mi" aria-hidden="true">&#xf57a;</span></a></div></div></footer>
+</body>
+</html>

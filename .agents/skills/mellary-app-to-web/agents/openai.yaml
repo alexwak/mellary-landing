@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mellary App to Web"
+  short_description: "Rebuild Mellary app UI on the landing site"
+  default_prompt: "Use $mellary-app-to-web to reproduce this app block on the landing website without screenshots."

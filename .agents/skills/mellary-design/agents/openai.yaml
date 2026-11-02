@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mellary Design"
+  short_description: "Design rules for the Mellary Flutter app"
+  default_prompt: "Use $mellary-design to design or refine this Mellary UI change."
