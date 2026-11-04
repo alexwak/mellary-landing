@@ -6,11 +6,13 @@
 /* Hallmark · imagery: interface fragments are rebuilt in HTML/CSS from the running app; only food thumbnails, the entry photo and brand imagery are raster files. */
 /* Hallmark · removed the whole-screen feature captures · the six blocks now show only the key controls for each feature. */
 /* Hallmark · removed the mascot from the on-device section · the backup and local sync rows now carry the point instead. */
-/* Hallmark · waive 1 · the app uses the platform default Material font stack for its interface text · the feature headings mirror the app rather than the marketing display face */
-/* Hallmark · checked: 2026-11-02 · floor: 0 FAIL · reviewed in WebKit at 1920, 1440, 390 and 320 · light and dark · Ukrainian and English */
+/* Hallmark · page headings use Mellary Display · interface text inside the app fragments keeps the app's Roboto */
+/* Hallmark · checked: 2026-11-03 · intro: 0 new FAIL, rechecked at 1440, 1024, 768, 390 and 320 · page-wide pre-existing app-fragment findings remain · light and dark · Ukrainian and English */
 /* Hallmark · header language is a menu with native language names · the theme control is a two-mode switch with both icons visible */
-/* Hallmark · 2026-11-02 · privacy: statement band with two real settings rows and the sync verification note · feature rows: copy and fragment share one top line and one outer edge · rechecked at 1920, 1440, 1280, 1024, 390 and 320 · light and dark · Ukrainian and English */
-@import url("./tokens.css?v=20261102-8");
+/* Hallmark · 2026-11-03 · theme switch: spring thumb, directional press stretch, sun/moon scale exchange, reduced-motion safe */
+/* Hallmark · 2026-11-03 · privacy: headline and lead share a six/six header with two equal mirrored settings cards below, no captions; heading and lead hold the same line count in both languages, so the band keeps one height · feature rows: copy and fragment share one top line and one outer edge · rechecked at 1920, 1440, 1280, 1024, 900, 820, 390 and 320 · light and dark · Ukrainian and English */
+/* Hallmark · 2026-11-03 · features intro: opens on the page grid, a six/six header closed by a hairline, no panel; brand-book positioning, no eyebrow. */
+@import url("./tokens.css?v=20261103-10");
 @import url("./base.css?v=20261102-7");
 
 .skip {
@@ -228,6 +230,8 @@
 .theme-switch {
   --switch-inset: 4px;
   --switch-thumb-size: calc(var(--control-height, 46px) - 2 * var(--switch-inset) - 2 * var(--rule-hair));
+  --switch-travel: var(--switch-thumb-size);
+  --switch-ease: cubic-bezier(0.34, 1.3, 0.64, 1);
 
   display: grid;
   width: calc(2 * var(--switch-thumb-size) + 2 * var(--switch-inset) + 2 * var(--rule-hair));
@@ -250,7 +254,8 @@
   border: var(--rule-hair) solid var(--color-rule);
   border-radius: var(--radius-control);
   background: var(--color-paper);
-  transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+  box-shadow: inset 0 1px 2px rgb(10 20 35 / 0.06);
+  transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
 }
 
 .theme-switch-thumb {
@@ -261,11 +266,14 @@
   height: var(--switch-thumb-size);
   border-radius: 50%;
   background: var(--color-accent-soft);
-  transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+  box-shadow: 0 1px 2px rgb(10 20 35 / 0.12), inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 16%, transparent);
+  transform-origin: left center;
+  transition: transform 340ms var(--switch-ease), background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
 }
 
 .theme-switch[aria-checked="true"] .theme-switch-thumb {
-  transform: translateX(var(--switch-thumb-size));
+  transform: translate3d(var(--switch-travel), 0, 0);
+  transform-origin: right center;
 }
 
 .theme-switch-icon {
@@ -274,7 +282,8 @@
   display: grid;
   place-items: center;
   color: var(--color-muted);
-  transition: color var(--dur-short) var(--ease-out);
+  opacity: 0.62;
+  transition: color var(--dur-short) var(--ease-out), opacity 300ms var(--ease-out), transform 380ms var(--switch-ease);
 }
 
 .theme-switch-icon .mi {
@@ -284,18 +293,28 @@
 .theme-switch[aria-checked="false"] .theme-switch-icon-light,
 .theme-switch[aria-checked="true"] .theme-switch-icon-dark {
   color: var(--color-accent);
+  opacity: 1;
+  transform: scale(1);
+}
+
+.theme-switch[aria-checked="false"] .theme-switch-icon-dark,
+.theme-switch[aria-checked="true"] .theme-switch-icon-light {
+  transform: scale(0.78);
 }
 
 .theme-switch:hover .theme-switch-track {
   background: var(--color-accent-pale);
+  border-color: color-mix(in srgb, var(--color-accent) 26%, var(--color-rule));
 }
 
 .theme-switch:active .theme-switch-thumb {
-  transform: translateX(0) scale(0.94);
+  transform: scaleX(1.08) scaleY(0.96);
+  transition: transform 180ms var(--ease-out);
 }
 
 .theme-switch[aria-checked="true"]:active .theme-switch-thumb {
-  transform: translateX(var(--switch-thumb-size)) scale(0.94);
+  transform: translate3d(var(--switch-travel), 0, 0) scaleX(1.08) scaleY(0.96);
+  transition: transform 180ms var(--ease-out);
 }
 
 .header-cta,
@@ -386,7 +405,8 @@
 }
 
 .hero .lead {
-  max-width: 35ch;
+  /* Let the sentence stay on one line wherever the column can fit it. */
+  max-width: max-content;
   margin: var(--space-lg) 0 var(--space-xl);
   color: var(--color-footer-muted);
 }
@@ -474,11 +494,11 @@
 
 .feature-copy h3 {
   max-width: 13ch;
-  font-family: var(--font-body);
-  font-weight: 700;
-  letter-spacing: 0;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--tracking-display);
   font-size: var(--text-feature);
-  line-height: 1;
+  line-height: 1.05;
 }
 
 .feature-text {
@@ -536,8 +556,7 @@
   display: grid;
   grid-template-columns: 88px minmax(0, 1fr) minmax(220px, 300px);
   grid-template-areas:
-    "icon title actions"
-    "icon copy actions";
+    "icon title actions";
   column-gap: var(--space-xl);
   row-gap: var(--space-lg);
   align-items: start;
@@ -555,13 +574,6 @@
   grid-area: title;
   max-width: 15ch;
   font-size: clamp(2.5rem, 4.4vw, 4.75rem);
-}
-
-.footer-main > p {
-  grid-area: copy;
-  max-width: 47ch;
-  color: var(--color-footer-muted);
-  font-size: var(--text-lg);
 }
 
 .store-buttons {
@@ -806,7 +818,6 @@
     grid-template-columns: 70px minmax(0, 1fr);
     grid-template-areas:
       "icon title"
-      "copy copy"
       "actions actions";
     padding-block: var(--space-2xl);
   }
@@ -1094,17 +1105,12 @@
     grid-template-areas:
       "icon"
       "title"
-      "copy"
       "actions";
     gap: var(--space-lg);
   }
 
   .footer-main h2 {
     font-size: 2.45rem;
-  }
-
-  .footer-main > p {
-    font-size: var(--text-md);
   }
 
   .footer-bottom {
@@ -1129,11 +1135,10 @@
 .is-live .app-showcase-phone { animation:settle 700ms var(--ease-out) both; }
 .footer .wrap { width:min(1200px,calc(100% - 80px)); margin:auto; }
 .footer { background:var(--color-footer-brand); color:var(--color-footer-ink); }
-.footer-main { display:block; min-height:652px; text-align:center; padding:var(--space-3xl) 0; }
+.footer-main { display:block; min-height:610px; text-align:center; padding:var(--space-3xl) 0; }
 .footer .app-icon { display:block; width:88px; height:88px; object-fit:cover; border-radius:22px; margin:0 auto calc(var(--space-lg) + var(--space-xs)); }
 .footer h2 { max-width:none; font-size:clamp(40px,4.8vw,66px); }
-.footer-main > p { max-width:510px; margin:var(--space-lg) auto calc(var(--space-lg) + var(--space-xs)); color:var(--color-footer-copy); font-size:18px; line-height:1.5; }
-.footer .store-buttons { display:flex; flex-direction:row; justify-content:center; gap:var(--space-sm); width:auto; }
+.footer .store-buttons { display:flex; flex-direction:row; justify-content:center; gap:var(--space-sm); width:auto; margin-top:var(--space-xl); }
 .footer .store { display:flex; width:auto; min-width:216px; min-height:82px; align-items:center; gap:14px; padding:13px 20px 13px 13px; border:1px solid rgb(255 255 255 / 0.72); border-radius:22px; background:linear-gradient(168deg,#fff 0%,var(--color-footer-store-bg) 62%,#eaf2fb 100%); color:var(--color-on-bright); opacity:1; text-align:left; box-shadow:0 12px 28px color-mix(in srgb,var(--color-footer) 24%,transparent),inset 0 1px 0 #fff; }
 .footer .store .store-icon { width:48px; height:48px; padding:8px; border:1px solid #c8e6d2; border-radius:15px; background:linear-gradient(160deg,#eefaf2,#ddf3e7); box-shadow:inset 0 1px 0 #fff,0 4px 10px rgb(36 59 89 / 0.08); }
 .footer .store .store-icon--ios { padding:10px; border-color:#d5e0ec; background:linear-gradient(160deg,#f4f7fb,#e5edf6); }
@@ -1768,7 +1773,7 @@ html.has-feature-motion .feature-block.is-visible .notes-photo {
 @font-face { font-family: "Mellary App Roboto"; src: url("assets/roboto-medium.ttf") format("truetype"); font-weight: 500 600; font-display: swap; }
 @font-face { font-family: "Mellary App Roboto"; src: url("assets/roboto-bold.ttf") format("truetype"); font-weight: 700 900; font-display: swap; }
 
-.feature-visual, .privacy-proof {
+.feature-visual, .privacy-evidence {
   --app-surface: #fff;
   --app-card: #f8fafd;
   --app-field: #f8fafd;
@@ -1783,7 +1788,7 @@ html.has-feature-motion .feature-block.is-visible .notes-photo {
   --app-disabled: #e2e4e6;
   --app-badge: #f2f6fb;
 }
-html[data-theme="dark"] .feature-visual, html[data-theme="dark"] .privacy-proof {
+html[data-theme="dark"] .feature-visual, html[data-theme="dark"] .privacy-evidence {
   --app-surface: #0e141e;
   --app-card: #121a26;
   --app-field: #131a26;
@@ -1969,7 +1974,9 @@ html[data-theme="dark"] .reminder-wheels strong { color: #dce8f7; }
 
 /* SettingsNavigationRow: two real Mellary settings rows. */
 .privacy-settings {
+  display: flex;
   width: min(100%, 600px);
+  flex-direction: column;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--app-outline) 50%, transparent);
   border-radius: 32px 32px 38px 24px;
@@ -1982,6 +1989,7 @@ html[data-theme="dark"] .reminder-wheels strong { color: #dce8f7; }
 .privacy-row {
   display: grid;
   grid-template-columns: 40px minmax(0, 1fr) 24px;
+  flex: 1;
   align-items: center;
   gap: 12px;
   min-height: 58px;
@@ -5068,7 +5076,22 @@ html[data-theme="dark"] .ketones-summary-card .metric-tile b {
 
 .key-block--reminder {
   display: grid;
-  gap: 12px;
+  width: min(100%, 420px);
+  gap: 0;
+  align-items: start;
+}
+
+.key-block--reminder .reminder-tile {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 320px);
+  justify-self: end;
+  transform: translateX(3%) rotate(2deg);
+}
+
+.key-block--reminder .reminder-preview {
+  margin-top: -28px;
+  padding-top: 38px;
 }
 
 .reminder-tile {
@@ -5197,15 +5220,6 @@ html[data-theme="dark"] .reminder-tile-remove {
   }
 }
 
-@container (min-width: 640px) {
-  .key-block--reminder {
-    width: min(100%, 640px);
-    grid-template-columns: 240px minmax(0, 380px);
-    align-items: center;
-    gap: 20px;
-  }
-}
-
 @media (max-width: 520px) {
   .stats-period-chips {
     display: grid;
@@ -5269,11 +5283,17 @@ html[data-theme="dark"] .reminder-tile-remove {
   .feature-block--reverse .feature-visual .key-block {
     margin-inline: 0 auto;
   }
+
+  .feature-block--reverse.feature-block--reminder .feature-visual .key-block {
+    margin-inline: auto;
+  }
 }
 
-/* Privacy band: the statement opens the band, then two real settings rows
-   carry the proof. The rows are one card each so the pair can use the width
-   without turning into a single stretched list. */
+/* Privacy band: the statement and its one-sentence lead share a six/six
+   header. Below, two equal settings cards sit on the same split; the second
+   card mirrors the first so the pair reads as one shape. The rows stay one
+   card each instead of becoming a single stretched list; both cards stretch
+   to the taller row when a subtitle wraps. */
 .privacy {
   padding-block: var(--space-2xl) var(--space-3xl);
 }
@@ -5297,14 +5317,13 @@ html[data-theme="dark"] .privacy {
 }
 
 .privacy-head h2 {
-  grid-column: 1 / span 7;
+  grid-column: 1 / span 6;
   max-width: 11ch;
 }
 
 .privacy-copy {
   display: grid;
-  grid-column: 9 / -1;
-  gap: var(--space-lg);
+  grid-column: 7 / -1;
   padding-top: var(--space-xs);
 }
 
@@ -5313,44 +5332,32 @@ html[data-theme="dark"] .privacy {
   color: var(--color-ink-2);
 }
 
-.privacy-copy p + p {
-  max-width: 34ch;
-  margin: 0;
-  color: var(--color-muted);
-  font-size: var(--text-md);
-}
-
 .privacy-evidence {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas: "backup sync";
   column-gap: var(--gap-columns);
-  row-gap: var(--space-md);
-}
-
-.privacy-proof {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   align-items: stretch;
-  gap: var(--gap-columns);
 }
 
-.privacy-proof .privacy-settings {
+.privacy-evidence .privacy-settings {
   width: 100%;
   max-width: none;
-  height: 100%;
 }
 
-.privacy-proof .privacy-row {
-  height: 100%;
+.privacy-settings--backup {
+  grid-area: backup;
 }
 
-.privacy-note {
-  grid-column: 2 / -1;
-  max-width: 56ch;
-  color: var(--color-muted);
-  font-size: var(--text-sm);
-  line-height: 1.5;
+/* Mirror the second card so the pair reads as one shape, not two copies of
+   the app's asymmetric corner leaning the same way. */
+.privacy-settings--sync {
+  grid-area: sync;
+  border-radius: 32px 32px 24px 38px;
+}
+
+.privacy-settings--sync .privacy-row-icon {
+  border-radius: 24px 24px 18px 28px;
 }
 
 @media (max-width: 1023px) {
@@ -5379,24 +5386,108 @@ html[data-theme="dark"] .privacy {
     max-width: 14ch;
   }
 
-  .privacy-evidence,
-  .privacy-proof {
+  .privacy-evidence {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "backup"
+      "sync";
+    row-gap: var(--space-md);
+  }
+}
+
+/* Features intro: the section opens on the page's own grid. The heading and
+   the brand-book sentence share one six/six row; a hairline closes it and
+   starts the feature list. No panel, card, or separate surface. */
+.features {
+  padding-block: 0 var(--section-gap-s);
+}
+
+.features-intro {
+  padding-top: var(--space-2xl);
+}
+
+.features-intro-head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap-columns);
+  align-items: start;
+  padding-bottom: var(--space-2xl);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.features-intro h2 {
+  grid-column: 1 / span 6;
+  max-width: 14ch;
+}
+
+.features-intro-copy {
+  grid-column: 7 / -1;
+  padding-top: var(--space-xs);
+}
+
+.features-intro-text {
+  max-width: 42ch;
+  color: var(--color-muted);
+  font-size: var(--text-lg);
+  line-height: 1.5;
+}
+
+.features-audience {
+  margin-top: var(--space-md);
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+html[lang="en"] .features-audience {
+  text-wrap: balance;
+}
+
+.features-body {
+  padding-top: 0;
+}
+
+@media (max-width: 820px) {
+  .features-intro {
+    padding-top: var(--space-xl);
   }
 
-  .privacy-proof {
-    gap: var(--space-sm);
+  .features-intro-head {
+    padding-bottom: var(--space-xl);
+  }
+}
+
+@media (max-width: 700px) {
+  .features-intro-head {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-lg);
   }
 
-  .privacy-note {
+  .features-intro h2,
+  .features-intro-copy {
     grid-column: 1 / -1;
+  }
+
+  .features-intro-copy {
+    max-width: 38rem;
+    padding-top: 0;
   }
 }
 
 @media (max-width: 520px) {
-  .privacy-copy .lead,
-  .privacy-copy p + p,
-  .privacy-note {
+  .features-intro {
+    padding-top: var(--space-lg);
+  }
+
+  .features-intro-head {
+    padding-bottom: var(--space-lg);
+  }
+
+  .features-intro h2 {
+    max-width: none;
+  }
+
+  .features-intro-copy {
     max-width: none;
   }
 }

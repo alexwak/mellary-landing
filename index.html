@@ -22,8 +22,8 @@
   <link rel="icon" type="image/svg+xml" href="assets/mellary-symbol.svg">
   <link rel="icon" type="image/png" sizes="1024x1024" href="assets/mellary-app-icon.png">
   <link rel="apple-touch-icon" href="assets/mellary-app-icon.png">
-  <link rel="stylesheet" href="styles.css?v=20261102-64">
-  <script src="app.js?v=20261102-51" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261103-86">
+  <script src="app.js?v=20261104-63" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main" data-i18n="skip">Перейти до вмісту</a>
@@ -88,7 +88,7 @@
       <div class="hero-shade"></div>
       <div class="container hero-content">
         <div class="hero-copy">
-          <h1 id="hero-title" data-i18n="heroTitle">Місце для<br>ваших записів.</h1>
+          <h1 id="hero-title" data-i18n="heroTitle">Місце для<br>ваших записів</h1>
           <p class="lead" data-i18n="heroText">Глюкоза, їжа, інсулін і нотатки в&nbsp;одному&nbsp;місці.</p>
           <div class="hero-actions">
             <a class="button button-light" href="#testing">
@@ -105,9 +105,19 @@
     </section>
 
     <section id="features" class="features" aria-labelledby="features-title">
-      <div class="container">
-        <h2 id="features-title" class="visually-hidden" data-i18n="featuresTitle">Що вміє застосунок.</h2>
+      <div class="features-intro">
+        <div class="container">
+          <div class="features-intro-head">
+            <h2 id="features-title" data-i18n="featuresTitle">Ваш щоденник діабету</h2>
+            <div class="features-intro-copy">
+              <p class="features-intro-text" data-i18n="featuresIntro">Mellary допомагає зберігати вашу історію, розуміти показники та вести необхідні записи щодня.</p>
+              <p class="features-audience" data-i18n="featuresAudience">Для людей із діабетом і тих, хто про&nbsp;них піклується.</p>
+            </div>
+          </div>
+        </div>
+      </div>
 
+      <div class="container features-body">
         <div class="feature-list">
           <article id="feature-glucose" class="feature-block" data-feature="glucose">
             <div class="feature-copy">
@@ -244,7 +254,7 @@
               <h3 data-i18n="remindersTitle">Нагадування</h3>
               <p class="feature-text" data-i18n="remindersText">Налаштуйте нагадування для запису або повторювану подію.</p>
             </div>
-            <figure class="feature-visual feature-visual--reminder" role="img" data-scene-label="reminderSceneAlt" aria-label="Нагадування й вікно вибору часу.">
+            <figure class="feature-visual feature-visual--reminder" role="img" data-scene-label="reminderSceneAlt" aria-label="Активне нагадування через 30 хвилин і вікно вибору часу зі значенням 30 хвилин.">
               <div class="key-block key-block--reminder" aria-hidden="true">
                 <div class="reminder-tile app-ui">
                   <span class="reminder-tile-icon mi">&#xf002a;</span>
@@ -253,9 +263,9 @@
                 </div>
                 <div class="reminder-preview app-ui">
                   <strong class="reminder-title" data-i18n="uiRemindAfter">Нагадати через</strong>
-                  <div class="reminder-wheels"><div><b data-i18n="uiHours">Години</b><span>24</span><strong>00</strong><span>01</span></div><em>:</em><div><b data-i18n="uiMinutes">Хвилини</b><span>59</span><strong>00</strong><span>01</span></div></div>
-                  <div class="reminder-hint"><span class="mi">&#xf012b;</span><span data-i18n="uiReminderHint">Оберіть, коли нагадати після запису.</span></div>
-                  <div class="reminder-actions"><span data-i18n="uiCancel">Скасувати</span><span data-i18n="uiApply">Застосувати</span></div>
+                  <div class="reminder-wheels"><div><b data-i18n="uiHours">Години</b><span>24</span><strong>00</strong><span>01</span></div><em>:</em><div><b data-i18n="uiMinutes">Хвилини</b><span>29</span><strong>30</strong><span>31</span></div></div>
+                  <div class="reminder-hint reminder-hint--active"><span class="mi">&#xf012b;</span><span data-i18n="uiReminderDelay">Через 30 хв</span><b data-i18n="uiReminderTime">19:40</b></div>
+                  <div class="reminder-actions"><span data-i18n="uiCancel">Скасувати</span><span class="is-primary" data-i18n="uiApply">Застосувати</span></div>
                 </div>
               </div>
             </figure>
@@ -268,35 +278,31 @@
     <section id="privacy" class="privacy" aria-labelledby="privacy-title">
       <div class="container privacy-inner">
         <div class="privacy-head">
-          <h2 id="privacy-title" data-i18n="privacyTitle">Щоденник на вашому пристрої.</h2>
+          <h2 id="privacy-title" data-i18n="privacyTitle">Щоденник на пристрої</h2>
           <div class="privacy-copy">
-            <p class="lead" data-i18n="privacyText">Записи зберігаються локально. Для користування не потрібні обліковий запис чи інтернет.</p>
-            <p data-i18n="backupText">Створюйте резервну копію та зберігайте її там, де вам зручно.</p>
+            <p class="lead" data-i18n="privacyText">Для користування не потрібні обліковий запис чи інтернет.</p>
           </div>
         </div>
         <div class="privacy-evidence">
-          <div class="privacy-proof" aria-hidden="true">
-            <div class="privacy-settings">
-              <div class="privacy-row">
-                <span class="mi privacy-row-icon">&#xf0156;</span>
-                <span class="privacy-row-copy"><strong data-i18n="privacyBackupRow">Копії та відновлення</strong><small data-i18n="privacyBackupSubtitle">Ручний експорт і автоматичні копії</small></span>
-                <span class="mi privacy-row-chevron">&#xf63b;</span>
-              </div>
-            </div>
-            <div class="privacy-settings">
-              <div class="privacy-row">
-                <span class="mi privacy-row-icon">&#xf0207;</span>
-                <span class="privacy-row-copy"><strong data-i18n="privacySyncRow">Локальна синхронізація</strong><small data-i18n="privacySyncSubtitle">Передавайте дані між пристроями у вашій мережі</small></span>
-                <span class="mi privacy-row-chevron">&#xf63b;</span>
-              </div>
+          <div class="privacy-settings privacy-settings--backup" aria-hidden="true">
+            <div class="privacy-row">
+              <span class="mi privacy-row-icon">&#xf0156;</span>
+              <span class="privacy-row-copy"><strong data-i18n="privacyBackupRow">Копії та відновлення</strong><small data-i18n="privacyBackupSubtitle">Ручний експорт і автоматичні копії</small></span>
+              <span class="mi privacy-row-chevron">&#xf63b;</span>
             </div>
           </div>
-          <p class="privacy-note" data-i18n="privacySyncNote">Перед локальною синхронізацією обидва пристрої показують код перевірки.</p>
+          <div class="privacy-settings privacy-settings--sync" aria-hidden="true">
+            <div class="privacy-row">
+              <span class="mi privacy-row-icon">&#xf0207;</span>
+              <span class="privacy-row-copy"><strong data-i18n="privacySyncRow">Локальна синхронізація</strong><small data-i18n="privacySyncSubtitle">Дані між пристроями у вашій мережі</small></span>
+              <span class="mi privacy-row-chevron">&#xf63b;</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer id="testing" class="footer"><div class="wrap"><div class="footer-main"><img class="app-icon" src="assets/mellary-app-icon.png" alt=""><h2 data-i18n="testingTitle">Долучайтеся до<br>тестування mellary.</h2><p data-i18n="testingText">Посилання на тестування з’являться тут, коли вони будуть готові.</p><div class="store-buttons"><button class="store" type="button" disabled><img class="store-icon store-icon--android" src="assets/android-icon.svg" alt=""><span><small data-i18n="soon">Згодом</small><strong>Android</strong></span></button><button class="store" type="button" disabled><img class="store-icon store-icon--ios" src="assets/ios-icon.svg" alt=""><span><small data-i18n="soon">Згодом</small><strong>iOS</strong></span></button></div></div><div class="footer-bottom"><div class="origin-badge"><span class="origin-flag" aria-hidden="true"><span></span><span></span></span><span data-i18n="madeInUkraine">Зроблено в Україні</span></div><a href="#top"><span data-i18n="backTop">На початок</span><span class="mi" aria-hidden="true">&#xf57a;</span></a></div></div></footer>
+  <footer id="testing" class="footer"><div class="wrap"><div class="footer-main"><img class="app-icon" src="assets/mellary-app-icon.png" alt=""><h2 data-i18n="testingTitle">Долучайтеся до<br>тестування Mellary</h2><div class="store-buttons"><button class="store" type="button" disabled><img class="store-icon store-icon--android" src="assets/android-icon.svg" alt=""><span><small data-i18n="soon">Згодом</small><strong>Android</strong></span></button><button class="store" type="button" disabled><img class="store-icon store-icon--ios" src="assets/ios-icon.svg" alt=""><span><small data-i18n="soon">Згодом</small><strong>iOS</strong></span></button></div></div><div class="footer-bottom"><div class="origin-badge"><span class="origin-flag" aria-hidden="true"><span></span><span></span></span><span data-i18n="madeInUkraine">Зроблено в Україні</span></div><a href="#top"><span data-i18n="backTop">На початок</span><span class="mi" aria-hidden="true">&#xf57a;</span></a></div></div></footer>
 </body>
 </html>
