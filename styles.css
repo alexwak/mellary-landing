@@ -13,7 +13,7 @@
 /* Hallmark · 2026-11-03 · privacy: headline and lead share a six/six header with two equal mirrored settings cards below, no captions; heading and lead hold the same line count in both languages, so the band keeps one height · feature rows: copy and fragment share one top line and one outer edge · rechecked at 1920, 1440, 1280, 1024, 900, 820, 390 and 320 · light and dark · Ukrainian and English */
 /* Hallmark · 2026-11-03 · features intro: opens on the page grid, a six/six header closed by a hairline, no panel; brand-book positioning, no eyebrow. */
 @import url("./tokens.css?v=20261103-10");
-@import url("./base.css?v=20261102-7");
+@import url("./base.css?v=20261116-9");
 
 .skip {
   position: fixed;
@@ -1428,6 +1428,7 @@ html.has-feature-motion .feature-block.is-visible .food-fragments > :nth-child(4
   background-position: center;
   background-size: 100% 100%;
   box-shadow: inset 0 0 0 1px var(--app-outline);
+  pointer-events: none;
 }
 
 .medication-card-icon--insulin {

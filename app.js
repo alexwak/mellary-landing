@@ -692,3 +692,17 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
 } else {
   featureBlocks.forEach((block) => block.classList.add('is-visible'));
 }
+
+// Images and illustrations are view-only; text stays selectable and copyable.
+// The context-menu guard covers browsers that ignore pointer-events on images.
+(() => {
+  document.addEventListener('contextmenu', (event) => {
+    if (event.target instanceof HTMLImageElement) event.preventDefault();
+  });
+
+  // Firefox ignores -webkit-user-drag, so images also lose their native drag.
+  document.querySelectorAll('img').forEach((image) => {
+    image.draggable = false;
+    image.setAttribute('draggable', 'false');
+  });
+})();
