@@ -491,7 +491,7 @@ if (chartPlot && 'ResizeObserver' in window) {
 function screenAsset(name) {
   const locale = language === 'en' ? '-en' : '';
   const theme = document.documentElement.dataset.theme === 'dark' ? '-dark' : '';
-  return `assets/app-${name}-demo${locale}${theme}.png?v=20261102-10`;
+  return `assets/app-${name}-demo${locale}${theme}.png?v=20261128-3`;
 }
 
 function render() {

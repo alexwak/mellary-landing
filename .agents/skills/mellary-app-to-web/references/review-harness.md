@@ -45,8 +45,20 @@ adb -s <device> shell pm clear <review.application.id>
 ```sh
 cd "<scratch>"
 flutter run -d <device> --debug --host-vmservice-port=8181 \
-  -t lib/main_landing_demo.dart --dart-define=DEMO_LANG=uk
+  -t lib/main_landing_demo.dart \
+  --dart-define=DEMO_LANG=uk --dart-define=DEMO_THEME=light
 ```
+
+`demo/main.dart` reads `DEMO_THEME` (`light` or `dark`) and writes the app's
+`theme_mode` preference on every launch, so a theme variant only needs a new
+run, not a settings tap. Language changes still reseed the demo database:
+`pm clear <review.application.id>` before switching `DEMO_LANG`.
+
+The demo also seeds one custom entry category (`Після прогулянки` / `After a
+walk`) into the `custom_categories` preference and uses it on weekend
+after-lunch entries. If that card falls back to the generic custom-category
+title, the preferences were not seeded in the active language: clear the app
+and run again.
 
 Read the VM URI from the output, then:
 
